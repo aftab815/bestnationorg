@@ -9,7 +9,7 @@ const TopBar = () => {
         <div className="top-bar-left">
           <span className="top-slogan-badge">
             <i className="fas fa-heart"></i>
-            <strong>Let's Pay Back to Pakistan</strong>
+            <strong>Rooted in Pakistan, serving the world</strong>
           </span>
           <span className="top-divider">|</span>
           <span className="top-appeal-badge">
