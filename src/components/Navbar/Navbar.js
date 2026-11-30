@@ -412,7 +412,7 @@ const Navbar = () => {
             {/* Action Buttons */}
             <div className="navbar-actions">
               <ActionButton
-                to="/donate"
+                to="/?donate=1"
                 variant="primary"
                 size="sm"
                 icon="fas fa-heart"
@@ -757,7 +757,7 @@ const Navbar = () => {
           {/* Drawer Footer Actions */}
           <div className="mobile-drawer-actions">
             <ActionButton
-              to="/donate"
+              to="/?donate=1"
               variant="primary"
               size="md"
               icon="fas fa-heart"

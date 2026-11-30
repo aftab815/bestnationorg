@@ -134,7 +134,7 @@ const Partners = () => {
         <div className="partners-marquee-track">
           {/* Double map for seamless continuous right-to-left loop */}
           {[...paymentChannels, ...paymentChannels].map((partner, index) => (
-            <Link to="/donate" key={index} className="partner-marquee-card">
+            <Link to="/?donate=1" key={index} className="partner-marquee-card">
               <div className="partner-logo-box">
                 {renderPartnerLogo(partner)}
               </div>

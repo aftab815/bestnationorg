@@ -10,7 +10,6 @@ import About from './pages/About/About';
 import WhatWeDo from './pages/WhatWeDo/WhatWeDo';
 import Events from './pages/Events/Events';
 import Contact from './pages/Contact/Contact';
-import Donate from './pages/Donate/Donate';
 import Parliament from './pages/Parliament/Parliament';
 import Programs from './pages/Programs/Programs';
 import ProgramDetail from './pages/ProgramDetail/ProgramDetail';
@@ -34,10 +33,13 @@ function ScrollManager() {
   const { pathname, hash } = useLocation();
   
   useEffect(() => {
-    // Support deep links such as /donate#paypro-section; otherwise start at the top.
+    // Support deep links with hashes; otherwise start at the top.
     const hashTarget = hash ? document.getElementById(hash.slice(1)) : null;
     if (hashTarget) {
-      hashTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      hashTarget.scrollIntoView({
+        behavior: hash === '#programs-grid' ? 'auto' : 'smooth',
+        block: 'start',
+      });
     } else {
       window.scrollTo(0, 0);
     }
@@ -172,7 +174,7 @@ function App() {
               }
             />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/donate" element={<Donate />} />
+            <Route path="/donate" element={<Navigate to="/?donate=1" replace />} />
             <Route path="/newsletter-admin" element={<NewsletterAdmin />} />
           </Routes>
         </main>

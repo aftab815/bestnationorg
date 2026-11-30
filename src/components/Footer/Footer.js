@@ -13,7 +13,7 @@ const Footer = () => {
             <p className="footer-cta-kicker">Support the Mission</p>
             <h3>Together, we can create lasting change for families across Pakistan.</h3>
           </div>
-          <ActionButton to="/donate" variant="dark" size="md">
+          <ActionButton to="/?donate=1" variant="dark" size="md">
             Donate to BNWO
           </ActionButton>
         </div>
@@ -33,14 +33,14 @@ const Footer = () => {
               <li><Link to="/"><i className="fas fa-chevron-right"></i> Home</Link></li>
               <li><Link to="/about"><i className="fas fa-chevron-right"></i> About Us</Link></li>
               <li><Link to="/what-we-do"><i className="fas fa-chevron-right"></i> What We Do</Link></li>
-              <li><Link to="/donate"><i className="fas fa-chevron-right"></i> Donate</Link></li>
+              <li><Link to="/?donate=1"><i className="fas fa-chevron-right"></i> Donate</Link></li>
               <li><Link to="/events"><i className="fas fa-chevron-right"></i> Events</Link></li>
             </ul>
           </div>
           <div className="footer-col">
             <h3>Get Involved</h3>
             <ul className="footer-links">
-              <li><Link to="/donate"><i className="fas fa-chevron-right"></i> Donate</Link></li>
+              <li><Link to="/?donate=1"><i className="fas fa-chevron-right"></i> Donate</Link></li>
               <li><Link to="/contact"><i className="fas fa-chevron-right"></i> Contact Us</Link></li>
               <li><Link to="/events"><i className="fas fa-chevron-right"></i> Community Events</Link></li>
               <li><Link to="/what-we-do"><i className="fas fa-chevron-right"></i> Ongoing Projects</Link></li>

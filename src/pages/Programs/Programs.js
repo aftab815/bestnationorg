@@ -1,5 +1,5 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useLayoutEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import CTA from '../../components/CTA/CTA';
 import Newsletter from '../../components/Newsletter/Newsletter';
 import { getPrograms } from '../../config/programs';
@@ -9,6 +9,27 @@ const Programs = () => {
   const programs = getPrograms();
   const programCount = programs.length;
   const projectCount = programs.reduce((total, program) => total + program.projects.length, 0);
+  const location = useLocation();
+
+  useLayoutEffect(() => {
+    if (location.hash !== '#programs-grid') return undefined;
+
+    const scrollToGrid = () => {
+      const target = document.getElementById('programs-grid');
+      if (target) target.scrollIntoView({ behavior: 'auto', block: 'start' });
+    };
+
+    scrollToGrid();
+    const frameId = window.requestAnimationFrame(scrollToGrid);
+    const timeoutId = window.setTimeout(scrollToGrid, 120);
+    const lateTimeoutId = window.setTimeout(scrollToGrid, 400);
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.clearTimeout(timeoutId);
+      window.clearTimeout(lateTimeoutId);
+    };
+  }, [location.hash, location.key]);
 
   return (
     <div className="programs-page">
@@ -34,7 +55,7 @@ const Programs = () => {
 
       {/* ── Programs & Projects Grid ───────────────── */}
       <section className="programs-catalogue" aria-label="All programs and their projects">
-        <div className="container">
+        <div className="container" id="programs-grid">
           <p className="programs-intro">
             {programCount} Programs &middot; {projectCount} Projects
           </p>
@@ -68,9 +89,21 @@ const Programs = () => {
                       </li>
                     ))}
                   </ul>
-                  <div className="program-card__footer" aria-hidden="true">
-                    <span className="program-card__cta-text">View program</span>
-                    <span className="program-card__cta-arrow">&rarr;</span>
+                  <div className="program-card__footer">
+                    <Link
+                      to={`/programs/${program.id}`}
+                      className="program-card__cta-text"
+                      aria-label={`View ${program.name}`}
+                    >
+                      View Program <span className="program-card__cta-arrow" aria-hidden="true">&rarr;</span>
+                    </Link>
+                    <Link
+                      to={`/?donate=1&program=${program.id}`}
+                      className="program-card__donate"
+                      aria-label={`Donate to ${program.name}`}
+                    >
+                      <i className="fas fa-heart" aria-hidden="true"></i> Donate
+                    </Link>
                   </div>
                 </div>
               </article>

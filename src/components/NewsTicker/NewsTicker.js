@@ -31,7 +31,7 @@ const NewsTicker = () => {
     {
       category: 'TRUST & COMPLIANCE',
       text: '100% Tax Exempt • SECP Registered Non-Profit • Shariah-Compliant Zakat & Sadaqah Distribution',
-      link: '/donate',
+      link: '/?donate=1',
       icon: 'fas fa-shield-alt',
     },
     {

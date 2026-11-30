@@ -239,7 +239,7 @@ const Home = () => {
               <h3>100% Verifiable</h3>
               <p>Audit reports and field receipts are logged transparently for all council members.</p>
               <ActionButton
-                to="/donate"
+                to="/?donate=1"
                 variant="primary"
                 size="md"
                 icon="fas fa-heart"
@@ -302,7 +302,7 @@ const Home = () => {
               <h3>Donate Fund</h3>
               <p>Your contribution directly provides food, medical aid, clean water, and education to deserving families.</p>
               <ActionButton
-                to="/donate"
+                to="/?donate=1"
                 variant="primary"
                 size="md"
                 icon="fas fa-heart"

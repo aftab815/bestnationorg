@@ -1,5 +1,7 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import ActionButton from '../common/ActionButton';
+import DonationCard from '../DonationCard/DonationCard';
 import classroomImage from '../../assets/hero/education-landscape-1920.webp';
 
 const HERO_CONTENT = {
@@ -11,12 +13,31 @@ const HERO_CONTENT = {
     focus: 'education, health awareness and professional skills',
     tail: '.',
   },
-  primaryCta: { label: 'Donate Now', to: '/donate' },
+  primaryCta: { label: 'Donate Now', to: '/?donate=1' },
   secondaryCta: { label: 'View Programs', to: '/programs' },
   trustStrip: '7-Tier Governance \u00b7 24 Committees \u00b7 Transparent Impact',
 };
 
 const HomeHero = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [isDonationOpen, setIsDonationOpen] = useState(false);
+  const [donationPurpose, setDonationPurpose] = useState(null);
+  const [donationProgram, setDonationProgram] = useState(null);
+
+  useEffect(() => {
+    if (searchParams.get('donate') !== '1') return;
+    setDonationPurpose(searchParams.get('purpose'));
+    setDonationProgram(searchParams.get('program'));
+    setIsDonationOpen(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete('donate');
+    nextParams.delete('purpose');
+    nextParams.delete('program');
+    setSearchParams(nextParams, { replace: true });
+  }, [searchParams, setSearchParams]);
+
   return (
     <>
       <section className="home-hero" aria-labelledby="home-hero-title">
@@ -68,6 +89,13 @@ const HomeHero = () => {
             />
           </div>
         </div>
+
+        <DonationCard
+          open={isDonationOpen}
+          onClose={() => setIsDonationOpen(false)}
+          initialPurpose={donationPurpose}
+          initialProgram={donationProgram}
+        />
       </section>
 
       <div className="home-hero-trust" role="note">

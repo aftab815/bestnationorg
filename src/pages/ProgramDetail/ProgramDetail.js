@@ -184,7 +184,7 @@ const ProgramDetail = () => {
                     <h3 className="program-project__actions-title">Be part of this project</h3>
                     <div className="program-project__buttons">
                       <ActionButton
-                        to={`/donate?program=${program.id}&project=${project.id}#paypro-section`}
+                        to={`/?donate=1&program=${program.id}`}
                         variant="primary"
                         size="md"
                         className="program-project__action-btn"
