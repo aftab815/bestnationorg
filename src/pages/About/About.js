@@ -20,9 +20,52 @@ const About = () => {
       <HeroSection
         title="About Us"
         backgroundImage={aboutHero}
-        textPosition="bottom"
-        imagePosition="center"
+        imagePosition="center top"
       />
+
+      {/* ── Who We Are Section ─────────────────────── */}
+      <section className="about-who" aria-labelledby="about-who-title">
+        <div className="container">
+          <div className="about-who-grid">
+            <div className="about-who-text">
+              <span className="about-who-badge">ABOUT BNWO</span>
+              <h2 id="about-who-title">Who We Are</h2>
+              <p className="about-who-lead">
+                BNWO is a registered NPO with the SECP, headquartered in Lahore. It channels the goodwill
+                of professionals, philanthropists, scholars, and volunteers into organized social
+                transformation &mdash; operating through a nationwide governance structure of Best Nation
+                Councils, twelve core welfare programs, and twenty-four thematic project committees.
+              </p>
+              <h3>BNWO Main Areas of Work</h3>
+              <div className="about-who-cards">
+                <div className="about-who-card">
+                  <span className="about-who-card-num">1</span>
+                  <h4>Training and Education</h4>
+                  <p>Capacity-building for parents, teachers, and community leaders</p>
+                </div>
+                <div className="about-who-card">
+                  <span className="about-who-card-num">2</span>
+                  <h4>Health Awareness</h4>
+                  <p>Preventive care, emergency services, and treatment access</p>
+                </div>
+                <div className="about-who-card">
+                  <span className="about-who-card-num">3</span>
+                  <h4>Human Rights &amp; Social Welfare</h4>
+                  <p>Livelihoods, empowerment, and legal protection for all</p>
+                </div>
+              </div>
+            </div>
+            <div className="about-who-media">
+              <img
+                src="/images/who-we-are.jpeg"
+                alt="BNWO leadership meeting"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* ── Executive Summary Section ──────────────── */}
       <section className="about-exec-summary" id="executive-summary">

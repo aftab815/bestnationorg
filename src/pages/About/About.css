@@ -600,3 +600,146 @@
     width: 100%;
   }
 }
+
+/* ── WHO WE ARE SECTION ───────────────── */
+.about-who {
+  padding: 80px 0 50px;
+  background: #ffffff;
+}
+
+.about-who-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(32px, 4vw, 56px);
+  align-items: center;
+}
+
+.about-who-text {
+  min-width: 0;
+}
+
+.about-who-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  margin-bottom: 18px;
+  border: 1px solid var(--primary-border);
+  border-radius: var(--radius-full);
+  background: var(--primary-surface);
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.about-who-text h2 {
+  margin: 0 0 16px;
+  color: var(--navy-950);
+}
+
+.about-who-lead {
+  margin: 0 0 26px;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--slate-700);
+}
+
+.about-who-text h3 {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+  color: var(--navy-950);
+}
+
+.about-who-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.about-who-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  background: var(--bg-main);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-fast);
+}
+
+.about-who-card:hover {
+  background: #ffffff;
+  border-color: var(--primary-border);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.about-who-card-num {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 12px;
+  border-radius: var(--radius-full);
+  background: var(--primary-surface);
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.about-who-card h4 {
+  margin: 0 0 6px;
+  font-size: 0.98rem;
+  line-height: 1.25;
+  color: var(--navy-950);
+}
+
+.about-who-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--slate-600);
+}
+
+.about-who-media {
+  min-width: 0;
+  min-height: clamp(420px, 36vw, 540px);
+  background: var(--bg-main);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.about-who-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 1024px) {
+  .about-who-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .about-who-media {
+    order: -1;
+    width: 100%;
+    max-width: 520px;
+    min-height: 0;
+    margin: 0 auto;
+    aspect-ratio: 4 / 5;
+  }
+}
+
+@media (max-width: 767px) {
+  .about-who {
+    padding: 56px 0 40px;
+  }
+
+  .about-who-cards {
+    grid-template-columns: 1fr;
+  }
+}

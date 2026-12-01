@@ -1,6 +1,5 @@
 import React, { useRef, useState } from 'react';
 import ActionButton from '../../components/common/ActionButton';
-import HeroSection from '../../components/HeroSection/HeroSection';
 import Newsletter from '../../components/Newsletter/Newsletter';
 import { siteInfo, socialLinks } from '../../data/siteData';
 import {
@@ -9,8 +8,9 @@ import {
   submitContact,
 } from '../../services/contactService';
 import { submissionKey } from '../../services/formApi';
-import contactHero from '../../assets/hero4.jpeg';
 import './Contact.css';
+
+const contactHero = '/images/contact-hero.jpg';
 
 const FaqItem = ({ question, answer }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -75,13 +75,20 @@ const Contact = () => {
 
   return (
     <div className="contact-page">
-      {/* ── Shared Page Hero ───────────────────────── */}
-      <HeroSection
-        title="Contact Us"
-        backgroundImage={contactHero}
-        textPosition="bottom"
-        imagePosition="center"
-      />
+      {/* ── Contact Hero (matches About height) ─────── */}
+      <section className="contact-hero hero-section" aria-labelledby="contact-hero-title">
+        <img
+          className="contact-hero-img"
+          src={contactHero}
+          alt="BNWO leadership seated at a conference table"
+        />
+        <div className="contact-hero-shade" aria-hidden="true"></div>
+        <div className="contact-hero-content">
+          <div className="container">
+            <h1 id="contact-hero-title" className="contact-hero-title">Contact Us</h1>
+          </div>
+        </div>
+      </section>
 
       {/* ── Leadership & Governance Section ───────────── */}
       <section className="contact-leadership-sec">

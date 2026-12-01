@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.318affc7.css",
-    "main.js": "/static/js/main.a0173899.js",
+    "main.css": "/static/css/main.ee349682.css",
+    "main.js": "/static/js/main.5f8a174a.js",
     "static/media/about-hero.png": "/static/media/about-hero.3b49c468a0b843b0c47e.png",
     "static/media/logo.png": "/static/media/logo.3b5e37cc32b1b6e6c4a9.png",
     "static/media/3.png": "/static/media/3.d504b545d2457b2be43a.png",
@@ -20,7 +20,6 @@
     "static/media/8.jpg": "/static/media/8.5ce77aee5885c897da0f.jpg",
     "static/media/amana mall 6.JPG": "/static/media/amana mall 6.f08adae5dff5d0118d2a.JPG",
     "static/media/IMG_7004.JPG": "/static/media/IMG_7004.d729c041ebd75bb279d9.JPG",
-    "static/media/hero4.jpeg": "/static/media/hero4.5b10c8fd244a03913a98.jpeg",
     "static/media/IMG_9134.JPG": "/static/media/IMG_9134.0de15c22db4c84647f43.JPG",
     "static/media/IMG_0583.jpg": "/static/media/IMG_0583.c02927900077b3762a26.jpg",
     "static/media/IMG_9133.JPG": "/static/media/IMG_9133.db6bc4a0246280a85446.JPG",
@@ -103,11 +102,11 @@
     "static/media/IMG-20240312-WA0184.jpg": "/static/media/IMG-20240312-WA0184.43e77f5876b30c3660db.jpg",
     "static/media/IMG_6899.JPG": "/static/media/IMG_6899.f10f7a462ef113b6fb25.JPG",
     "index.html": "/index.html",
-    "main.318affc7.css.map": "/static/css/main.318affc7.css.map",
-    "main.a0173899.js.map": "/static/js/main.a0173899.js.map"
+    "main.ee349682.css.map": "/static/css/main.ee349682.css.map",
+    "main.5f8a174a.js.map": "/static/js/main.5f8a174a.js.map"
   },
   "entrypoints": [
-    "static/css/main.318affc7.css",
-    "static/js/main.a0173899.js"
+    "static/css/main.ee349682.css",
+    "static/js/main.5f8a174a.js"
   ]
 }

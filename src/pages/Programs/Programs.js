@@ -41,8 +41,7 @@ const Programs = () => {
       <HeroSection
         title="Our 12 Welfare Programs"
         backgroundImage={programsHero}
-        textPosition="bottom-left"
-        imagePosition="center bottom"
+        imagePosition="0% 100%"
       />
 
       {/* ── Programs & Projects Grid ───────────────── */}

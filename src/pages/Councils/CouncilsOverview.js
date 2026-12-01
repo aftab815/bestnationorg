@@ -1,5 +1,6 @@
 import React from 'react';
-import { CouncilPage, CouncilHero, CouncilListCard } from './CouncilShared';
+import HeroSection from '../../components/HeroSection/HeroSection';
+import { CouncilPage, CouncilListCard } from './CouncilShared';
 import {
   getDivisionCouncils,
   getTehsilCouncils,
@@ -12,24 +13,10 @@ const CouncilsOverview = () => {
 
   return (
     <CouncilPage>
-      <CouncilHero
-        kicker="BNWO Governance Network"
+      <HeroSection
         title="BNWO Councils"
-        subtitle="Explore the council structure that connects communities from the union level to the international level."
-        breadcrumbItems={[{ label: 'Home', to: '/' }, { label: 'Councils' }]}
-        meta={
-          <>
-            <span>
-              <strong>{divisionCount}</strong> division councils
-            </span>
-            <span>
-              <strong>{tehsilCount}</strong> tehsil councils
-            </span>
-            <span>
-              <strong>{MEMBERS_PER_COUNCIL}</strong> members per council
-            </span>
-          </>
-        }
+        backgroundImage="/images/hero-councils.jpg"
+        imagePosition="center 90%"
       />
 
       <section className="council-section">

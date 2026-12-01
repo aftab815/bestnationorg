@@ -23,7 +23,6 @@ const Events = () => {
       <HeroSection
         title="BNWO Events"
         backgroundImage={eventsHeroImage}
-        textPosition="bottom"
         imagePosition="center"
       />
 

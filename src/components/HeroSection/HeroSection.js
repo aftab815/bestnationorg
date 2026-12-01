@@ -1,17 +1,9 @@
 import React from 'react';
 import './HeroSection.css';
 
-const HeroSection = ({
-  title,
-  backgroundImage,
-  textPosition = 'bottom',
-  imagePosition = 'center',
-}) => {
+const HeroSection = ({ title, backgroundImage, imagePosition = 'center' }) => {
   return (
-    <section
-      className={`hero-section hero-section--text-${textPosition}`}
-      aria-labelledby="page-hero-title"
-    >
+    <section className="hero-section" aria-labelledby="page-hero-title">
       <div className="hero-section__media">
         <img
           src={backgroundImage}
