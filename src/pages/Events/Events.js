@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import ActionButton from '../../components/common/ActionButton';
 import CTA from '../../components/CTA/CTA';
+import HeroSection from '../../components/HeroSection/HeroSection';
 import Newsletter from '../../components/Newsletter/Newsletter';
 import { eventsData } from '../../data/siteData';
-import eventsHero from '../../assets/flettis/3.jpg';
 import './Events.css';
+
+const eventsHeroImage =
+  'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1600&q=80';
 
 const Events = () => {
   const [filter, setFilter] = useState('all');
@@ -16,46 +19,13 @@ const Events = () => {
 
   return (
     <div className="events-page">
-      {/* ── Bespoke Modern Events Hero ────────────── */}
-      <section className="events-hero-modern">
-        <div className="events-hero-bg">
-          <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1600&q=80" alt="BNWO Events & Seminars" />
-          <div className="events-hero-overlay"></div>
-        </div>
-        <div className="container">
-          <div className="events-hero-content">
-            <div className="events-hero-badge">
-              <span className="live-pulse-dot"></span>
-              <span>Field Outreach &bull; Seminars &bull; Community Drives</span>
-            </div>
-            <h1>BNWO Events &amp; Seminars</h1>
-            <p>
-              Explore our past and upcoming community welfare drives, institutional partnerships,
-              and council coordination assemblies across Pakistan.
-            </p>
-            <div className="events-hero-filter-tabs">
-              <button
-                className={`event-hero-tab ${filter === 'all' ? 'active' : ''}`}
-                onClick={() => setFilter('all')}
-              >
-                All Gatherings ({eventsData.length})
-              </button>
-              <button
-                className={`event-hero-tab ${filter === 'upcoming' ? 'active' : ''}`}
-                onClick={() => setFilter('upcoming')}
-              >
-                Upcoming
-              </button>
-              <button
-                className={`event-hero-tab ${filter === 'past' ? 'active' : ''}`}
-                onClick={() => setFilter('past')}
-              >
-                Completed &amp; Highlights
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ── Shared Page Hero ───────────────────────── */}
+      <HeroSection
+        title="BNWO Events"
+        backgroundImage={eventsHeroImage}
+        textPosition="bottom"
+        imagePosition="center"
+      />
 
       {/* ── Events Section ────────────────────── */}
       <section className="events-section">
@@ -72,13 +42,13 @@ const Events = () => {
               className={`filter-btn ${filter === 'upcoming' ? 'active' : ''}`}
               onClick={() => setFilter('upcoming')}
             >
-              <i className="fas fa-clock"></i> Upcoming Sessions
+              <i className="fas fa-clock"></i> Upcoming
             </button>
             <button
               className={`filter-btn ${filter === 'past' ? 'active' : ''}`}
               onClick={() => setFilter('past')}
             >
-              <i className="fas fa-history"></i> Past Events
+              <i className="fas fa-history"></i> Completed &amp; Highlights
             </button>
           </div>
 

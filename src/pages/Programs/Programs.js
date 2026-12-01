@@ -1,9 +1,13 @@
 import React, { useLayoutEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import CTA from '../../components/CTA/CTA';
+import HeroSection from '../../components/HeroSection/HeroSection';
 import Newsletter from '../../components/Newsletter/Newsletter';
 import { getPrograms } from '../../config/programs';
 import './Programs.css';
+
+const programsHero =
+  'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1600&q=80';
 
 const Programs = () => {
   const programs = getPrograms();
@@ -33,25 +37,13 @@ const Programs = () => {
 
   return (
     <div className="programs-page">
-      {/* ── Bespoke Modern Programs Hero ───────────── */}
-      <section className="prog-hero-modern">
-        <div className="prog-hero-bg">
-          <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1600&q=80" alt="BNWO Programs" />
-          <div className="prog-hero-overlay"></div>
-        </div>
-        <div className="container">
-          <div className="prog-hero-content">
-            <div className="prog-hero-badge">
-              <span className="live-pulse-dot"></span>
-              <span>Structured Welfare Delivery</span>
-            </div>
-            <h1>BNWO Core Welfare Programs</h1>
-            <p>
-              Delivering structured, sustainable social transformation through our programs and their projects.
-            </p>
-          </div>
-        </div>
-      </section>
+      {/* ── Shared Page Hero ───────────────────────── */}
+      <HeroSection
+        title="Our 12 Welfare Programs"
+        backgroundImage={programsHero}
+        textPosition="bottom-left"
+        imagePosition="center bottom"
+      />
 
       {/* ── Programs & Projects Grid ───────────────── */}
       <section className="programs-catalogue" aria-label="All programs and their projects">

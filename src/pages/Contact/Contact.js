@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import ActionButton from '../../components/common/ActionButton';
+import HeroSection from '../../components/HeroSection/HeroSection';
 import Newsletter from '../../components/Newsletter/Newsletter';
 import { siteInfo, socialLinks } from '../../data/siteData';
 import {
@@ -74,62 +75,13 @@ const Contact = () => {
 
   return (
     <div className="contact-page">
-      {/* ── Bespoke Modern Contact Hero ────────────── */}
-      <section className="contact-hero-modern">
-        <div className="contact-hero-bg">
-          <img src={contactHero} alt="BNWO contact support and community outreach" />
-          <div className="contact-hero-overlay"></div>
-        </div>
-        <div className="container">
-          <div className="contact-hero-split">
-            <div className="contact-hero-text">
-              <div className="contact-hero-badge">
-                <span className="live-pulse-dot"></span>
-                <span>Central Secretariat &bull; Lahore Headquarters</span>
-              </div>
-              <h1>Direct Connect &amp; Inquiry Portal</h1>
-              <p>
-                Reach out to our leadership, provincial secretariats, and project committees for
-                memberships, volunteering, partnerships, or beneficiary support across Pakistan.
-              </p>
-              <div className="contact-quick-chips">
-                <a href="tel:03214190008" className="quick-chip">
-                  <i className="fas fa-phone-alt"></i> 0321-4190008
-                </a>
-                <a href="mailto:info@bestnationorg.com" className="quick-chip">
-                  <i className="fas fa-envelope"></i> info@bestnationorg.com
-                </a>
-                <span className="quick-chip status-chip">
-                  <i className="fas fa-clock"></i> Mon &ndash; Sat: 9AM &ndash; 6PM
-                </span>
-              </div>
-            </div>
-
-            <div className="contact-hero-card-side">
-              <div className="contact-card-glass">
-                <div className="glass-card-header">
-                  <i className="fas fa-landmark"></i>
-                  <span>National Secretariat</span>
-                </div>
-                <h4>Best Nation Welfare Organisation</h4>
-                <p className="glass-card-address">
-                  60-A, Street No. 5, Model Town Link Road, G.E.C.H.S. Phase 2, Lahore, Pakistan
-                </p>
-                <div className="glass-card-meta">
-                  <div>
-                    <strong>100%</strong>
-                    <small>Response Rate</small>
-                  </div>
-                  <div>
-                    <strong>24/7</strong>
-                    <small>Emergency Desk</small>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ── Shared Page Hero ───────────────────────── */}
+      <HeroSection
+        title="Contact Us"
+        backgroundImage={contactHero}
+        textPosition="bottom"
+        imagePosition="center"
+      />
 
       {/* ── Leadership & Governance Section ───────────── */}
       <section className="contact-leadership-sec">

@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.4f2a384e.css",
-    "main.js": "/static/js/main.7739ab66.js",
+    "main.css": "/static/css/main.318affc7.css",
+    "main.js": "/static/js/main.a0173899.js",
     "static/media/about-hero.png": "/static/media/about-hero.3b49c468a0b843b0c47e.png",
     "static/media/logo.png": "/static/media/logo.3b5e37cc32b1b6e6c4a9.png",
     "static/media/3.png": "/static/media/3.d504b545d2457b2be43a.png",
@@ -58,7 +58,6 @@
     "static/media/IMG_9015.JPG": "/static/media/IMG_9015.6475ec4a62ff0278bfee.JPG",
     "static/media/IMG_9027.JPG": "/static/media/IMG_9027.4a87f823c7e4206287d0.JPG",
     "static/media/IMG_6919.JPG": "/static/media/IMG_6919.90f45dbda6d7b5716d78.JPG",
-    "static/media/education-landscape-1920.webp": "/static/media/education-landscape-1920.b3b9eaef0f99f4c9a119.webp",
     "static/media/IMG_0550.JPG": "/static/media/IMG_0550.a2a77a3c29f8e8f386a2.JPG",
     "static/media/IMG_6923.JPG": "/static/media/IMG_6923.849f0541210581304ea6.JPG",
     "static/media/IMG_0571.jpg": "/static/media/IMG_0571.7a797976199a2d892f3b.jpg",
@@ -104,11 +103,11 @@
     "static/media/IMG-20240312-WA0184.jpg": "/static/media/IMG-20240312-WA0184.43e77f5876b30c3660db.jpg",
     "static/media/IMG_6899.JPG": "/static/media/IMG_6899.f10f7a462ef113b6fb25.JPG",
     "index.html": "/index.html",
-    "main.4f2a384e.css.map": "/static/css/main.4f2a384e.css.map",
-    "main.7739ab66.js.map": "/static/js/main.7739ab66.js.map"
+    "main.318affc7.css.map": "/static/css/main.318affc7.css.map",
+    "main.a0173899.js.map": "/static/js/main.a0173899.js.map"
   },
   "entrypoints": [
-    "static/css/main.4f2a384e.css",
-    "static/js/main.7739ab66.js"
+    "static/css/main.318affc7.css",
+    "static/js/main.a0173899.js"
   ]
 }

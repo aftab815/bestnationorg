@@ -1,5 +1,6 @@
 import React from 'react';
 import ActionButton from '../../components/common/ActionButton';
+import HeroSection from '../../components/HeroSection/HeroSection';
 import Stats from '../../components/Stats/Stats';
 import CTA from '../../components/CTA/CTA';
 import Newsletter from '../../components/Newsletter/Newsletter';
@@ -15,68 +16,13 @@ import './About.css';
 const About = () => {
   return (
     <div className="about-page">
-      {/* ── Bespoke Modern About Hero ───────────────── */}
-      <section className="about-hero-modern">
-        <div className="about-hero-bg">
-          <img src={aboutHero} alt="BNWO Leadership & Team" />
-          <div className="about-hero-overlay"></div>
-        </div>
-        <div className="container">
-          <div className="about-hero-split">
-            <div className="about-hero-text">
-              <div className="about-hero-badge">
-                <span className="live-pulse-dot"></span>
-                <span>SECP Registered NPO &bull; Est. 2020 &bull; Lahore, Pakistan</span>
-              </div>
-              <h1>Translating Compassion into National Uplift</h1>
-              <p>
-                Best Nation Welfare Organisation (BNWO) is a faith-inspired civic-empowerment
-                platform delivering structured welfare, education, healthcare, and human-rights
-                support to underserved communities across Pakistan.
-              </p>
-              <div className="about-hero-actions">
-                <ActionButton href="#executive-summary" variant="dark" size="md" icon="fas fa-file-alt">
-                  Executive Summary
-                </ActionButton>
-                <ActionButton to="/parliament" variant="ghost" size="md" icon="fas fa-landmark">
-                  7-Tier Council
-                </ActionButton>
-              </div>
-            </div>
-
-            <div className="about-hero-card-side">
-              <div className="about-hero-metric-card">
-                <div className="metric-header">
-                  <i className="fas fa-award"></i>
-                  <span>Nationwide Framework</span>
-                </div>
-                <div className="metric-grid-mini">
-                  <div className="metric-mini-item">
-                    <strong>7</strong>
-                    <small>Council Tiers</small>
-                  </div>
-                  <div className="metric-mini-item">
-                    <strong>12</strong>
-                    <small>Core Programs</small>
-                  </div>
-                  <div className="metric-mini-item">
-                    <strong>24</strong>
-                    <small>Project Committees</small>
-                  </div>
-                  <div className="metric-mini-item">
-                    <strong>100%</strong>
-                    <small>Audit Accountability</small>
-                  </div>
-                </div>
-                <div className="metric-card-footer">
-                  <i className="fas fa-check-circle"></i>
-                  <span>Serving All Provinces of Pakistan</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ── Shared Page Hero ───────────────────────── */}
+      <HeroSection
+        title="About Us"
+        backgroundImage={aboutHero}
+        textPosition="bottom"
+        imagePosition="center"
+      />
 
       {/* ── Executive Summary Section ──────────────── */}
       <section className="about-exec-summary" id="executive-summary">

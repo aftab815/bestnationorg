@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import ActionButton from '../common/ActionButton';
 import DonationCard from '../DonationCard/DonationCard';
-import classroomImage from '../../assets/hero/education-landscape-1920.webp';
+
+const heroImage = `${process.env.PUBLIC_URL}/images/hero-home.jpg`;
 
 const HERO_CONTENT = {
   titleBefore: 'Education, Health & ',
@@ -78,14 +79,13 @@ const HomeHero = () => {
           <div className="home-hero__media">
             <img
               className="home-hero__img"
-              src={classroomImage}
-              width="1920"
-              height="1080"
-              alt="Children studying in a classroom supported by Best Nation Welfare Organisation"
+              src={heroImage}
+              width="1648"
+              height="640"
+              alt="Children studying and a woman helping a girl drink clean water at a village hand pump in Pakistan"
               fetchpriority="high"
               decoding="async"
               loading="eager"
-              style={{ objectPosition: 'center 55%' }}
             />
           </div>
         </div>
