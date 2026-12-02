@@ -743,3 +743,35 @@
     grid-template-columns: 1fr;
   }
 }
+
+.about-page .hero-section__inner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(22px, 5vw, 56px);
+  z-index: 2;
+  display: block;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-left: 32px;
+  padding-right: 32px;
+  box-sizing: border-box;
+}
+
+.about-page .hero-section__title {
+  font-size: clamp(1.9rem, 4vw, 3.4rem);
+}
+
+@media (max-width: 900px) {
+  .about-page .hero-section__inner {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-page .hero-section__inner {
+    bottom: 20px;
+  }
+}

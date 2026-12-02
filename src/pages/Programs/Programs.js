@@ -6,8 +6,7 @@ import Newsletter from '../../components/Newsletter/Newsletter';
 import { getPrograms } from '../../config/programs';
 import './Programs.css';
 
-const programsHero =
-  'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1600&q=80';
+const programsHero = '/images/programs-hero.jpg';
 
 const Programs = () => {
   const programs = getPrograms();
@@ -41,7 +40,7 @@ const Programs = () => {
       <HeroSection
         title="Our 12 Welfare Programs"
         backgroundImage={programsHero}
-        imagePosition="0% 100%"
+        imagePosition="center"
       />
 
       {/* ── Programs & Projects Grid ───────────────── */}
