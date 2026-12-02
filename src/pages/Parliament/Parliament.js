@@ -1,5 +1,6 @@
 import React from 'react';
 import ActionButton from '../../components/common/ActionButton';
+import HeroSection from '../../components/HeroSection/HeroSection';
 import CTA from '../../components/CTA/CTA';
 import Newsletter from '../../components/Newsletter/Newsletter';
 import { useFormModal } from '../../components/getInvolved/FormModalProvider';
@@ -20,49 +21,10 @@ const Parliament = () => {
 
   return (
     <div className="parliament-page">
-      {/* ── Bespoke Modern Parliament Hero ───────────── */}
-      <section className="parl-hero-modern">
-        <div className="parl-hero-bg">
-          <img src="https://i.tribune.com.pk/media/images/521840-islamabadnationalassemblyinterior-1363464536/521840-islamabadnationalassemblyinterior-1363464536.jpg" alt="Best Nation Councils" />
-          <div className="parl-hero-overlay"></div>
-        </div>
-        <div className="container">
-          <div className="parl-hero-content">
-            <div className="parl-hero-badge">
-              <span className="live-pulse-dot"></span>
-              <span>Constitutional 7-Tier Governance System</span>
-            </div>
-            <h1>7-Tier Council Structure</h1>
-            <p>
-              A structured, multi-tier democratic welfare governance model extending from the global Pakistani diaspora
-              down to grassroots Union Councils across all provinces.
-            </p>
-            <div className="parl-hero-tier-pills">
-              <span className="tier-pill">World</span>
-              <i className="fas fa-chevron-right"></i>
-              <span className="tier-pill">States</span>
-              <i className="fas fa-chevron-right"></i>
-              <span className="tier-pill">Cities</span>
-              <i className="fas fa-chevron-right"></i>
-              <span className="tier-pill">Divisional</span>
-              <i className="fas fa-chevron-right"></i>
-              <span className="tier-pill">District</span>
-              <i className="fas fa-chevron-right"></i>
-              <span className="tier-pill">Tehsil</span>
-              <i className="fas fa-chevron-right"></i>
-              <span className="tier-pill">Union Council</span>
-            </div>
-            <div className="parl-hero-actions">
-              <ActionButton href="#formation-composition" variant="dark" size="md" icon="fas fa-sitemap">
-                Formation &amp; Composition
-              </ActionButton>
-              <ActionButton href="#office-bearers" variant="ghost" size="md" icon="fas fa-user-tie">
-                Bearer Structure
-              </ActionButton>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroSection
+        title="9-Tier Council Structure"
+        backgroundImage="https://i.tribune.com.pk/media/images/521840-islamabadnationalassemblyinterior-1363464536/521840-islamabadnationalassemblyinterior-1363464536.jpg"
+      />
 
       {/* ── Two-Tier Formation Architecture Section ───── */}
       <section className="parl-formation-sec" id="formation-composition">

@@ -19,7 +19,7 @@ const TopBar = () => {
           </span>
           <span className="top-divider">|</span>
           <span className="top-reg-badge">
-            <i className="fas fa-shield-alt"></i> Registered Non-Profit NGO
+            <i className="fas fa-shield-alt"></i> Registered Non-Profit NPO
           </span>
         </div>
         <span className="top-bar-center top-volunteer">

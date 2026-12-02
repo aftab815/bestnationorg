@@ -38,7 +38,7 @@ const Programs = () => {
     <div className="programs-page">
       {/* ── Shared Page Hero ───────────────────────── */}
       <HeroSection
-        title="Our 12 Welfare Programs"
+        title="BNWO 12 Welfare Programs & 24 Projects"
         backgroundImage={programsHero}
         imagePosition="center"
       />

@@ -1,113 +1,33 @@
-/* ── BESPOKE MEMBERSHIP HERO MODERN ──────── */
-.mem-hero-modern {
-  position: relative;
-  min-height: var(--hero-height);
-  padding: 100px 0 80px;
-  background: var(--navy-950);
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  text-align: center;
-}
-
-.mem-hero-modern .mem-hero-bg {
+.membership-page .hero-section__inner {
   position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.mem-hero-modern .mem-hero-bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: none;
-  transform: scale(1.03);
-  transition: transform 6s ease;
-}
-
-.mem-hero-modern:hover .mem-hero-bg img {
-  transform: scale(1.06);
-}
-
-.mem-hero-modern .mem-hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: var(--hero-shade-center);
-  z-index: 1;
-}
-
-.mem-hero-modern .container {
-  position: relative;
+  left: 0;
+  right: 0;
+  bottom: clamp(22px, 5vw, 56px);
   z-index: 2;
-}
-
-.mem-hero-modern .mem-hero-content {
-  max-width: 900px;
+  display: block;
+  width: 100%;
+  max-width: 1240px;
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  padding-left: 32px;
+  padding-right: 32px;
+  box-sizing: border-box;
 }
 
-.mem-hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(196, 127, 22, 0.2);
-  border: 1px solid rgba(233, 177, 74, 0.5);
-  backdrop-filter: blur(12px);
-  color: var(--accent-light);
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 6px 18px;
-  border-radius: var(--radius-full);
-  margin-bottom: 20px;
+.membership-page .hero-section__title {
+  font-size: clamp(1.9rem, 4vw, 3.4rem);
 }
 
-.mem-hero-modern h1 {
-  color: #ffffff !important;
-  font-family: var(--font-heading) !important;
-  font-size: clamp(2.4rem, 4.8vw, 4.2rem) !important;
-  font-weight: 800 !important;
-  line-height: 1.1 !important;
-  margin-bottom: 18px !important;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+@media (max-width: 900px) {
+  .membership-page .hero-section__inner {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
 }
 
-.mem-hero-modern p {
-  color: rgba(255, 255, 255, 0.92) !important;
-  font-size: 1.08rem !important;
-  max-width: 760px;
-  line-height: 1.65;
-  margin-bottom: 28px;
-}
-
-.mem-hero-currency-chips {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.currency-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 18px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: var(--radius-full);
-  color: #ffffff;
-  font-size: 0.8rem;
-  font-weight: 700;
-  backdrop-filter: blur(10px);
-}
-
-.currency-chip i {
-  color: var(--accent-light);
+@media (max-width: 768px) {
+  .membership-page .hero-section__inner {
+    bottom: 20px;
+  }
 }
 
 /* ── MEMBERSHIP TIERS SECTIONS ─────────── */
@@ -346,9 +266,7 @@
     font-size: 0.86rem;
     line-height: 1.55;
   }
-  .mem-hero-modern {
-    padding: 60px 0 42px;
-  }
+
 }
 
 @media (min-width: 641px) and (max-width: 1199px) {

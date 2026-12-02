@@ -504,7 +504,7 @@ p { color: var(--slate-600); line-height: 1.75; }.container { max-width: 1240px 
 }
 
 /* Programs page: one card per program with its two projects. */
-.programs-catalogue { padding: var(--section-space-y) 0; background: var(--bg-main); }
+.programs-catalogue { padding: calc(var(--section-space-y) * 0.5) 0 var(--section-space-y); background: var(--bg-main); }
 .programs-intro { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0 0 30px; color: var(--primary-dark); font-family: var(--font-body); font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-align: center; text-transform: uppercase; }
 .programs-intro::before, .programs-intro::after { content: ''; width: 42px; height: 1px; background: var(--accent); }
 .programs-grid { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 22px; row-gap: 22px; align-items: stretch; }
@@ -548,7 +548,7 @@ p { color: var(--slate-600); line-height: 1.75; }.container { max-width: 1240px 
   }
 }
 @media (max-width: 600px) {
-  .programs-catalogue { padding: var(--section-space-y-mobile) 0; }
+  .programs-catalogue { padding: calc(var(--section-space-y-mobile) * 0.5) 0 var(--section-space-y-mobile); }
   .programs-intro { gap: 10px; margin-bottom: 24px; }
   .programs-intro::before, .programs-intro::after { width: 24px; }
   .program-card { padding: 21px 18px 19px; }
@@ -747,6 +747,38 @@ p { color: var(--slate-600); line-height: 1.75; }.container { max-width: 1240px 
 
 /* ── COUNCIL PAGES ───────────────────────────────────── */
 .council-page { background: var(--bg-main); }
+
+.council-page .hero-section__inner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(22px, 5vw, 56px);
+  z-index: 2;
+  display: block;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-left: 32px;
+  padding-right: 32px;
+  box-sizing: border-box;
+}
+
+.council-page .hero-section__title {
+  font-size: clamp(1.9rem, 4vw, 3.4rem);
+}
+
+@media (max-width: 900px) {
+  .council-page .hero-section__inner {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .council-page .hero-section__inner {
+    bottom: 20px;
+  }
+}
 
 .council-hero {
   position: relative;

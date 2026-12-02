@@ -1,5 +1,6 @@
 import React from 'react';
 import ActionButton from '../../components/common/ActionButton';
+import HeroSection from '../../components/HeroSection/HeroSection';
 import CTA from '../../components/CTA/CTA';
 import Newsletter from '../../components/Newsletter/Newsletter';
 import { membershipTiers } from '../../data/siteData';
@@ -11,30 +12,10 @@ const Membership = () => {
 
   return (
     <div className="membership-page">
-      {/* ── Bespoke Modern Membership Hero ─────────── */}
-      <section className="mem-hero-modern">
-        <div className="mem-hero-bg">
-          <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1600&q=80" alt="BNWO Membership" />
-          <div className="mem-hero-overlay"></div>
-        </div>
-        <div className="container">
-          <div className="mem-hero-content">
-            <div className="mem-hero-badge">
-              <span className="live-pulse-dot"></span>
-              <span>Prestigious Civic Leadership &bull; 7 Council Tiers</span>
-            </div>
-            <h1>Membership &amp; Fee Structure</h1>
-            <p>
-              Join a nationwide community of visionary leaders, professionals, and change-makers.
-              Contribute your expertise and resources across International and National tiers.
-            </p>
-            <div className="mem-hero-currency-chips">
-              <span className="currency-chip"><i className="fas fa-globe-americas"></i> International: USD ($) Tiers</span>
-              <span className="currency-chip"><i className="fas fa-flag"></i> National: PKR (Rs) Tiers</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroSection
+        title="Membership & Fee Structure"
+        backgroundImage="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1600&q=80"
+      />
 
       {/* ── International Tiers ─────────── */}
       <section className="mem-section">

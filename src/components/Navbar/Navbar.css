@@ -31,13 +31,13 @@
 .navbar-logo {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 18px;
   text-decoration: none;
   flex-shrink: 0;
 }
 
 .logo-img-wrapper img {
-  height: 50px;
+  height: 60px;
   width: auto;
   object-fit: contain;
 }
@@ -49,7 +49,7 @@
 
 .logo-title {
   font-family: var(--font-heading);
-  font-size: 1.05rem;
+  font-size: 1.3rem;
   font-weight: 900;
   color: var(--navy-950);
   line-height: 1.1;
@@ -57,7 +57,7 @@
 }
 
 .logo-subtitle {
-  font-size: 0.6rem;
+  font-size: 0.72rem;
   font-weight: 800;
   color: var(--primary);
   letter-spacing: 0.08em;

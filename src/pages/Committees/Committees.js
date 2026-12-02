@@ -1,5 +1,5 @@
 import React from 'react';
-import ActionButton from '../../components/common/ActionButton';
+import HeroSection from '../../components/HeroSection/HeroSection';
 import CTA from '../../components/CTA/CTA';
 import Newsletter from '../../components/Newsletter/Newsletter';
 import { projectCommittees, accountabilityChain } from '../../data/siteData';
@@ -8,34 +8,10 @@ import './Committees.css';
 const Committees = () => {
   return (
     <div className="committees-page">
-      {/* ── Bespoke Modern Committees Hero ─────────── */}
-      <section className="cmte-hero-modern">
-        <div className="cmte-hero-bg">
-          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80" alt="BNWO Committees" />
-          <div className="cmte-hero-overlay"></div>
-        </div>
-        <div className="container">
-          <div className="cmte-hero-content">
-            <div className="cmte-hero-badge">
-              <span className="live-pulse-dot"></span>
-              <span>24 Specialized Project Committees &bull; Nationwide Deployment</span>
-            </div>
-            <h1>Thematic Project Committees</h1>
-            <p>
-              The direct execution and technical delivery arm of BNWO &mdash; specialized committees
-              replicated across Divisional, District, and Tehsil Councils.
-            </p>
-            <div className="cmte-hero-actions">
-              <ActionButton href="#formation-composition" variant="dark" size="md" icon="fas fa-tasks">
-                Formation &amp; Rules
-              </ActionButton>
-              <ActionButton href="#accountability-chain" variant="ghost" size="md" icon="fas fa-project-diagram">
-                8.3 Reporting Chain
-              </ActionButton>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroSection
+        title="Thematic Project Committees"
+        backgroundImage="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80"
+      />
 
       {/* ── Committees Formation & Composition Section ─ */}
       <section className="cmte-formation-sec" id="formation-composition">
