@@ -45,7 +45,6 @@ const Home = () => {
         <div className="container">
           <div className="about-who-grid">
             <div className="about-who-text">
-              <span className="about-who-badge">ABOUT BNWO</span>
               <h2 id="about-who-title">Who We Are</h2>
               <p className="about-who-lead">
                 BNWO is a registered NPO with the SECP, headquartered in Lahore. It channels the goodwill
