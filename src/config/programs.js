@@ -8,7 +8,7 @@
 export const PROGRAMS = [
   {
     id: 'prog-1',
-    name: 'Quran-o-Sunnat Agahi & Dar-Ul-Rehmat Program',
+    name: 'Metaphysical Awareness & Shelter Homes Program',
     projects: [
       { id: 'proj-1-a', name: 'Quran & Sunnah Awareness' },
       { id: 'proj-1-b', name: 'Dar-ul-Rehmat' },
@@ -24,7 +24,7 @@ export const PROGRAMS = [
   },
   {
     id: 'prog-3',
-    name: 'Parents & Teachers Empowerment Training Program',
+    name: 'Parents & Teachers Empowerment & Elimination of Feelings of Depression',
     projects: [
       { id: 'proj-3-a', name: 'Parents' },
       { id: 'proj-3-b', name: 'Teachers Empowerment and Training Program' },
@@ -40,7 +40,7 @@ export const PROGRAMS = [
   },
   {
     id: 'prog-5',
-    name: 'Health Awareness & Doctors Empowerment Program',
+    name: 'Health Awareness & Doctors Patients Consolidation Program',
     projects: [
       { id: 'proj-5-a', name: 'Health Awareness' },
       { id: 'proj-5-b', name: 'Doctors Empowerment' },
@@ -56,7 +56,7 @@ export const PROGRAMS = [
   },
   {
     id: 'prog-7',
-    name: 'Green Clean Pakistan & Clean Water Program',
+    name: 'Green Clean Environment & Clean Water Program',
     projects: [
       { id: 'proj-7-a', name: 'Green & Clean Pakistan' },
       { id: 'proj-7-b', name: 'Clean Water' },
@@ -72,7 +72,7 @@ export const PROGRAMS = [
   },
   {
     id: 'prog-9',
-    name: 'Rule of Law Empowerment & Human Rights Legal Support Program',
+    name: 'Human Rights, Racism & Home Prisoner Relief Program',
     projects: [
       { id: 'proj-9-a', name: 'Rule of Law Empowerment' },
       { id: 'proj-9-b', name: 'Human Rights & Legal Support Program' },
@@ -80,7 +80,7 @@ export const PROGRAMS = [
   },
   {
     id: 'prog-10',
-    name: 'Traders & Industrialist Empowerment Program',
+    name: 'Traders & Industrialist Empowerment & Recycling Industry Program',
     projects: [
       { id: 'proj-10-a', name: 'Traders' },
       { id: 'proj-10-b', name: 'Industrialists Empowerment Project' },
@@ -88,7 +88,7 @@ export const PROGRAMS = [
   },
   {
     id: 'prog-11',
-    name: 'Youth & Women Empowerment Program',
+    name: 'Youth & Women Empowerment & SME Program',
     projects: [
       { id: 'proj-11-a', name: 'Youth Empowerment' },
       { id: 'proj-11-b', name: 'Women Empowerment' },
@@ -96,7 +96,7 @@ export const PROGRAMS = [
   },
   {
     id: 'prog-12',
-    name: 'Nikah Falahi & SME Program',
+    name: 'Nikah Flah Program',
     projects: [
       { id: 'proj-12-a', name: 'Nikah Falahi' },
       { id: 'proj-12-b', name: 'SME Program' },
