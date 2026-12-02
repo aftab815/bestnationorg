@@ -9,13 +9,10 @@ import Newsletter from '../../components/Newsletter/Newsletter';
 import Partners from '../../components/Partners/Partners';
 import { useFormModal } from '../../components/getInvolved/FormModalProvider';
 import {
-  visionStatement,
-  focusAreas,
   allPrograms,
   accountabilityChain,
   eventsData,
 } from '../../data/siteData';
-import flettisEventImage from '../../assets/flettis/3.jpg';
 import bnwoParlimentImage from '../../assets/parliaments.png';
 import './Home.css';
 
@@ -44,55 +41,44 @@ const Home = () => {
       <Stats />
 
       {/* ── About Section ─────────────────── */}
-      <section className="home-about">
+      <section className="about-who" aria-labelledby="about-who-title">
         <div className="container">
-          <div className="about-grid">
-            <div className="about-text">
-              <span className="section-kicker">About BNWO</span>
-              <h2>Best Nation Welfare Organisation</h2>
-              <div className="underline-left"></div>
-              <p>{visionStatement}</p>
-              <div className="about-features">
-                {focusAreas.map((area) => (
-                  <div key={area.id} className="about-feature-item">
-                    <div className="about-feature-icon">
-                      <i className={area.icon}></i>
-                    </div>
-                    <div>
-                      <h4>{area.title}</h4>
-                      <p>{area.description}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <ActionButton to="/about" variant="primary" size="md" icon="fas fa-arrow-right">
-                Read More About Us
-              </ActionButton>
-            </div>
-            <div className="about-side">
-              <div className="modern-frame-wrapper">
-                <div className="modern-frame__glow"></div>
-                <div className="modern-frame__ring">
-                  <div className="side-card">
-                    <img src={flettisEventImage} alt="BNWO Community Event" className="side-card__img" />
-                    <div className="side-card__overlay"></div>
-                    <div className="side-card__badge badge-est">
-                      <i className="fas fa-award"></i>
-                      <div>
-                        <span className="side-card__badge-number">2020</span>
-                        <span className="side-card__badge-text">Established</span>
-                      </div>
-                    </div>
-                    <div className="side-card__badge badge-impact">
-                      <i className="fas fa-shield-alt"></i>
-                      <div>
-                        <span className="side-card__badge-number">100%</span>
-                        <span className="side-card__badge-text">Transparent Welfare</span>
-                      </div>
-                    </div>
-                  </div>
+          <div className="about-who-grid">
+            <div className="about-who-text">
+              <span className="about-who-badge">ABOUT BNWO</span>
+              <h2 id="about-who-title">Who We Are</h2>
+              <p className="about-who-lead">
+                BNWO is a registered NPO with the SECP, headquartered in Lahore. It channels the goodwill
+                of professionals, philanthropists, scholars, and volunteers into organized social
+                transformation &mdash; operating through a nationwide governance structure of Best Nation
+                Councils, twelve core welfare programs, and twenty-four thematic project committees.
+              </p>
+              <h3>BNWO Main Areas of Work</h3>
+              <div className="about-who-cards">
+                <div className="about-who-card">
+                  <span className="about-who-card-num">1</span>
+                  <h4>Training and Education</h4>
+                  <p>Capacity-building for parents, teachers, and community leaders</p>
+                </div>
+                <div className="about-who-card">
+                  <span className="about-who-card-num">2</span>
+                  <h4>Health Awareness</h4>
+                  <p>Preventive care, emergency services, and treatment access</p>
+                </div>
+                <div className="about-who-card">
+                  <span className="about-who-card-num">3</span>
+                  <h4>Human Rights &amp; Social Welfare</h4>
+                  <p>Livelihoods, empowerment, and legal protection for all</p>
                 </div>
               </div>
+            </div>
+            <div className="about-who-media">
+              <img
+                src="/images/who-we-are.jpeg"
+                alt="BNWO leadership meeting"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </div>
         </div>

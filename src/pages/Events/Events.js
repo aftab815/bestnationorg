@@ -7,7 +7,7 @@ import { eventsData } from '../../data/siteData';
 import './Events.css';
 
 const eventsHeroImage =
-  'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1600&q=80';
+  '/images/events-hero-new.jpg';
 
 const Events = () => {
   const [filter, setFilter] = useState('all');

@@ -23,7 +23,7 @@ const Parliament = () => {
     <div className="parliament-page">
       <HeroSection
         title="9-Tier Council Structure"
-        backgroundImage="https://i.tribune.com.pk/media/images/521840-islamabadnationalassemblyinterior-1363464536/521840-islamabadnationalassemblyinterior-1363464536.jpg"
+        backgroundImage="/images/tier-structure-hero.jpg"
       />
 
       {/* ── Two-Tier Formation Architecture Section ───── */}
