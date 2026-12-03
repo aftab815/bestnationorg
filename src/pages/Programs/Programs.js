@@ -1,8 +1,9 @@
 import React, { useLayoutEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import CTA from '../../components/CTA/CTA';
 import HeroSection from '../../components/HeroSection/HeroSection';
 import Newsletter from '../../components/Newsletter/Newsletter';
+import ProgramCards from '../../components/ProgramCards/ProgramCards';
 import { getPrograms } from '../../config/programs';
 import './Programs.css';
 
@@ -45,60 +46,11 @@ const Programs = () => {
 
       {/* ── Programs & Projects Grid ───────────────── */}
       <section className="programs-catalogue" aria-label="All programs and their projects">
-        <div className="container" id="programs-grid">
+        <div className="container">
           <p className="programs-intro">
             {programCount} Programs &middot; {projectCount} Projects
           </p>
-          <div className="programs-grid">
-            {programs.map((program, index) => (
-              <article key={program.id} id={program.id} className="program-card">
-                <span className="program-card__number">{String(index + 1).padStart(2, '0')}</span>
-                <div className="program-card__heading">
-                  <h2 className="program-card__title">
-                    <Link
-                      to={`/programs/${program.id}`}
-                      className="program-card__title-link"
-                    >
-                      {program.name}
-                    </Link>
-                  </h2>
-                  {program.summary ? <p className="program-card__summary">{program.summary}</p> : null}
-                </div>
-                <div className="program-card__projects-wrap">
-                  <ul className="program-card__projects">
-                    {program.projects.map((project) => (
-                      <li key={project.id} className="program-card__project">
-                        <span className="program-card__project-marker" aria-hidden="true"></span>
-                        <Link
-                          to={`/programs/${program.id}#${project.id}`}
-                          className="program-card__project-link"
-                          aria-label={`${project.name}, project of ${program.name}`}
-                        >
-                          {project.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="program-card__footer">
-                    <Link
-                      to={`/programs/${program.id}`}
-                      className="program-card__cta-text"
-                      aria-label={`View ${program.name}`}
-                    >
-                      View Program <span className="program-card__cta-arrow" aria-hidden="true">&rarr;</span>
-                    </Link>
-                    <Link
-                      to={`/?donate=1&program=${program.id}`}
-                      className="program-card__donate"
-                      aria-label={`Donate to ${program.name}`}
-                    >
-                      <i className="fas fa-heart" aria-hidden="true"></i> Donate
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+          <ProgramCards gridId="programs-grid" />
         </div>
       </section>
 

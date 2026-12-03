@@ -1,15 +1,13 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import ActionButton from '../../components/common/ActionButton';
 import HomeHero from '../../components/HomeHero/HomeHero';
-import ServiceCard from '../../components/ServiceCard/ServiceCard';
+import ProgramCards from '../../components/ProgramCards/ProgramCards';
 import Stats from '../../components/Stats/Stats';
 import CTA from '../../components/CTA/CTA';
 import Newsletter from '../../components/Newsletter/Newsletter';
 import Partners from '../../components/Partners/Partners';
 import { useFormModal } from '../../components/getInvolved/FormModalProvider';
 import {
-  allPrograms,
   accountabilityChain,
   eventsData,
 } from '../../data/siteData';
@@ -84,36 +82,15 @@ const Home = () => {
       </section>
 
       {/* ── 12 Core Programs Marquee Preview ───────────── */}
-      <section className="home-services">
+      <section className="home-programs-cards">
         <div className="container">
           <div className="section-title">
-            <span className="section-kicker">Welfare Initiatives</span>
-            <h2>Our Core Flagship Programs</h2>
-            <div className="underline"></div>
-            <p>12 structured welfare programs delivering real, grassroots impact across Pakistan</p>
+            <h2>BNWO 12 Programs and 24 Projects</h2>
           </div>
-        </div>
-
-        <div className="home-programs-marquee-wrap">
-          <div className="home-programs-marquee-track">
-            {/* Double mapped for seamless continuous right-to-left loop */}
-            {[...allPrograms, ...allPrograms].map((p, idx) => (
-              <Link to="/programs" key={idx} className="home-program-marquee-card">
-                <ServiceCard
-                  icon={p.icon}
-                  title={p.title}
-                  description={p.description}
-                  bgImage={p.bgImage}
-                />
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        <div className="container">
-          <div className="services-cta">
+          <ProgramCards titleLevel="h3" />
+          <div className="home-programs-cards__cta">
             <ActionButton to="/programs" variant="secondary" size="md" icon="fas fa-arrow-right">
-              Explore All 12 Programs
+              View All Programs
             </ActionButton>
           </div>
         </div>
