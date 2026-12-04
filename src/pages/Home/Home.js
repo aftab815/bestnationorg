@@ -2,6 +2,7 @@ import React from 'react';
 import ActionButton from '../../components/common/ActionButton';
 import HomeHero from '../../components/HomeHero/HomeHero';
 import ProgramCards from '../../components/ProgramCards/ProgramCards';
+import PhotoShowcase from '../../components/PhotoShowcase/PhotoShowcase';
 import Stats from '../../components/Stats/Stats';
 import CTA from '../../components/CTA/CTA';
 import Newsletter from '../../components/Newsletter/Newsletter';
@@ -95,6 +96,30 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      <PhotoShowcase
+        kicker="Our Work in Action"
+        title="Skills Training and Community Support in Action"
+        subtitle="Digital skills training and community support, as it happens on the ground."
+        layout="feature"
+        items={[
+          {
+            src: '/images/modern-computer-lab.jpg',
+            alt: 'Women learning computer skills in a BNWO training lab',
+            caption: 'Digital Skills Training for Women',
+          },
+          {
+            src: '/images/women-training-class.jpg',
+            alt: "Trainer teaching a women's computer class",
+            caption: 'Hands-on Training Sessions',
+          },
+          {
+            src: '/images/youth-computer-lab.jpg',
+            alt: 'Young men practising on computers in a training lab',
+            caption: 'Computer Training for Youth',
+          },
+        ]}
+      />
 
       {/* ── 7-Tier Governance System ────────────── */}
       <section className="home-parliament">
@@ -246,6 +271,25 @@ const Home = () => {
           </article>
         </div>
       </section>
+
+      <PhotoShowcase
+        kicker="Our Graduates"
+        title="Our Graduates, Our Pride"
+        subtitle="Learners receiving their certificates after completing BNWO training."
+        layout="pair"
+        items={[
+          {
+            src: '/images/graduates-certificates.jpg',
+            alt: 'Graduates holding their completion certificates with guests',
+            caption: 'Certificate Distribution Ceremony',
+          },
+          {
+            src: '/images/certificate-ceremony-night.jpg',
+            alt: 'Graduates and guests at an evening certificate ceremony',
+            caption: 'Graduates Honoured at the Ceremony',
+          },
+        ]}
+      />
 
       {/* ── 3 Get Involved CTA Cards ──────────── */}
       <section className="home-involved" id="get-involved">

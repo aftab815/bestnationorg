@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import ActionButton from '../../components/common/ActionButton';
 import CTA from '../../components/CTA/CTA';
 import HeroSection from '../../components/HeroSection/HeroSection';
@@ -16,6 +17,34 @@ const Events = () => {
   const filtered = filter === 'all'
     ? eventsData
     : eventsData.filter((e) => e.status === filter);
+
+  const lastFocusedRef = useRef(null);
+  const closeModalButtonRef = useRef(null);
+
+  useEffect(() => {
+    if (!selectedEvent) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setSelectedEvent(null);
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    closeModalButtonRef.current?.focus();
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      const trigger = lastFocusedRef.current;
+      if (trigger && typeof trigger.focus === 'function') trigger.focus();
+    };
+  }, [selectedEvent]);
+
+  const openEvent = (event) => {
+    lastFocusedRef.current = document.activeElement;
+    setSelectedEvent(event);
+  };
 
   return (
     <div className="events-page">
@@ -84,7 +113,7 @@ const Events = () => {
                       size="sm"
                       icon="fas fa-images"
                       iconPosition="left"
-                      onClick={() => setSelectedEvent(e)}
+                      onClick={() => openEvent(e)}
                     >
                       View Event Details
                     </ActionButton>
@@ -108,21 +137,32 @@ const Events = () => {
       </section>
 
       {/* ── Event Modal / Lightbox ───────────── */}
-      {selectedEvent && (
-        <div className="event-modal-overlay" onClick={() => setSelectedEvent(null)}>
-          <div className="event-modal" onClick={(evt) => evt.stopPropagation()}>
+      {selectedEvent && createPortal(
+        <div
+          className="event-modal-backdrop"
+          onClick={() => setSelectedEvent(null)}
+        >
+          <div
+            className="event-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="event-modal-title"
+            onClick={(evt) => evt.stopPropagation()}
+          >
             <button
-              className="event-modal-close"
+              ref={closeModalButtonRef}
+              type="button"
+              className="modal-close-btn"
               onClick={() => setSelectedEvent(null)}
               aria-label="Close event details"
             >
-              <i className="fas fa-times"></i>
+              <i className="fas fa-times" aria-hidden="true"></i>
             </button>
-            <span className={`event-status ${selectedEvent.status}`} style={{ marginBottom: '14px', display: 'inline-block' }}>
+            <span className={`event-modal-status ${selectedEvent.status}`}>
               {selectedEvent.status === 'upcoming' ? 'Upcoming Session' : 'Past Event Record'}
             </span>
-            <h3>{selectedEvent.title}</h3>
-            <div className="event-details modal-details">
+            <h3 id="event-modal-title">{selectedEvent.title}</h3>
+            <div className="event-details">
               <div className="event-detail">
                 <i className="fas fa-calendar-alt"></i>
                 <span>{selectedEvent.date}</span>
@@ -140,8 +180,8 @@ const Events = () => {
 
             {selectedEvent.gallery && selectedEvent.gallery.length > 0 && (
               <div className="modal-gallery-sec">
-                <h4><i className="fas fa-camera"></i> Event Photo Gallery</h4>
-                <div className="event-gallery">
+                <h4><i className="fas fa-camera" aria-hidden="true"></i> Event Photo Gallery</h4>
+                <div className="modal-gallery">
                   {selectedEvent.gallery.map((img, idx) => (
                     <div key={idx} className="gallery-item">
                       <img src={img} alt={`${selectedEvent.title} photo ${idx + 1}`} />
@@ -151,7 +191,8 @@ const Events = () => {
               </div>
             )}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       <CTA />
