@@ -10,7 +10,8 @@ const Committees = () => {
     <div className="committees-page">
       <HeroSection
         title="Thematic Project Committees"
-        backgroundImage="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80"
+        accent="Committees"
+        backgroundImage="/images/hero-thematic-committees.jpg"
       />
 
       {/* ── Committees Formation & Composition Section ─ */}

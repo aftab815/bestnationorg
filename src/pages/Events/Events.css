@@ -495,10 +495,6 @@
   box-sizing: border-box;
 }
 
-.events-page .hero-section__title {
-  font-size: clamp(1.9rem, 4vw, 3.4rem);
-}
-
 @media (max-width: 900px) {
   .events-page .hero-section__inner {
     padding-left: 20px;

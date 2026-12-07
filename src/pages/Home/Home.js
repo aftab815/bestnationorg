@@ -2,6 +2,7 @@ import React from 'react';
 import ActionButton from '../../components/common/ActionButton';
 import HomeHero from '../../components/HomeHero/HomeHero';
 import ProgramCards from '../../components/ProgramCards/ProgramCards';
+import FounderCaption from '../../components/FounderCaption/FounderCaption';
 import PhotoShowcase from '../../components/PhotoShowcase/PhotoShowcase';
 import Stats from '../../components/Stats/Stats';
 import CTA from '../../components/CTA/CTA';
@@ -25,6 +26,9 @@ const Home = () => {
     <div className="home-page">
       <HomeHero />
 
+      {/* ── Impact Stats Bar ──────────────── */}
+      <Stats homepage />
+
       {/* ── Motto Banner ──────────────────── */}
       <section className="home-motto">
         <div className="container">
@@ -35,9 +39,6 @@ const Home = () => {
           </div>
         </div>
       </section>
-
-      {/* ── Impact Stats Bar ──────────────── */}
-      <Stats />
 
       {/* ── About Section ─────────────────── */}
       <section className="about-who" aria-labelledby="about-who-title">
@@ -70,14 +71,20 @@ const Home = () => {
                 </div>
               </div>
             </div>
-            <div className="about-who-media">
+            <figure className="about-who-media">
               <img
                 src="/images/who-we-are.jpeg"
-                alt="BNWO leadership meeting"
+                alt="Dr. Abdul Qadeer Khan (Ideologue) with Alfat Rasool (Nation Builder)"
                 loading="lazy"
                 decoding="async"
               />
-            </div>
+              <FounderCaption
+                people={[
+                  { name: 'Dr. Abdul Qadeer Khan', role: 'Chief Patron' },
+                  { name: 'Mian Ulfat Rasool Joiya', role: 'Chairman' },
+                ]}
+              />
+            </figure>
           </div>
         </div>
       </section>
@@ -98,8 +105,8 @@ const Home = () => {
       </section>
 
       <PhotoShowcase
-        kicker="Our Work in Action"
-        title="Skills Training and Community Support in Action"
+        kicker="BNWO Work in Action"
+        title=" BNWO IT Skills Training & Community Support in Action"
         subtitle="Digital skills training and community support, as it happens on the ground."
         layout="feature"
         items={[
@@ -121,7 +128,7 @@ const Home = () => {
         ]}
       />
 
-      {/* ── 7-Tier Governance System ────────────── */}
+      {/* ── 9-Tier Governance System ────────────── */}
       <section className="home-parliament">
         <div className="container">
           <div className="parliament-grid">
@@ -130,11 +137,11 @@ const Home = () => {
             </div>
             <div className="parliament-content">
               <span className="section-kicker">Structured Governance</span>
-              <h2>7-Tier Council Framework</h2>
+              <h2>9-Tier Council Framework</h2>
               <div className="underline-left"></div>
               <p className="parliament-tagline">Grassroots Leadership & Accountability</p>
               <p className="parliament-description">
-                BNWO operates through a 7-tiered leadership structure — the "Best Nation Councils" — ensuring
+                BNWO operates through a 9-tiered leadership structure — the "Best Nation Councils" — ensuring
                 transparent governance from International levels down to local Union Councils, aligned with 24 project committees.
               </p>
               <div className="parliament-chain">
@@ -246,7 +253,7 @@ const Home = () => {
             <span className="section-kicker" style={{ background: '#F0FDF4', color: '#166534', borderColor: 'rgba(34, 197, 94, 0.3)' }}>
               Real Impact
             </span>
-            <h2>Success Stories &amp; Events</h2>
+            <h2>BNWO  Events</h2>
             <div className="underline"></div>
             <p>Ground-level transformation brought to life through community unity and active welfare projects.</p>
           </div>
@@ -273,8 +280,8 @@ const Home = () => {
       </section>
 
       <PhotoShowcase
-        kicker="Our Graduates"
-        title="Our Graduates, Our Pride"
+        kicker="BNWO Certified"
+        title="BNWO Certified, Our Pride"
         subtitle="Learners receiving their certificates after completing BNWO training."
         layout="pair"
         items={[
@@ -286,7 +293,7 @@ const Home = () => {
           {
             src: '/images/certificate-ceremony-night.jpg',
             alt: 'Graduates and guests at an evening certificate ceremony',
-            caption: 'Graduates Honoured at the Ceremony',
+            caption: 'Certified Honoured at the Ceremony',
           },
         ]}
       />

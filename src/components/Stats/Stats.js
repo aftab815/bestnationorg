@@ -2,8 +2,21 @@ import React, { useState, useEffect, useRef } from 'react';
 import { stats } from '../../data/siteData';
 import './Stats.css';
 
-const Stats = () => {
-  const visibleStats = stats.filter(s => s.id !== 'stat1');
+const getVisibleStats = (homepage) => {
+  const visible = stats.filter((s) => s.id !== 'stat1');
+  if (!homepage) return visible;
+
+  return ['stat3', 'stat2', 'stat4']
+    .map((id) => {
+      const stat = visible.find((item) => item.id === id);
+      if (!stat) return null;
+      return id === 'stat3' ? { ...stat, target: 9 } : stat;
+    })
+    .filter(Boolean);
+};
+
+const Stats = ({ homepage = false }) => {
+  const visibleStats = getVisibleStats(homepage);
   const [animated, setAnimated] = useState(false);
   const [counts, setCounts] = useState(visibleStats.map(() => 0));
   const sectionRef = useRef(null);

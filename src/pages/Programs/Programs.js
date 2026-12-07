@@ -40,6 +40,7 @@ const Programs = () => {
       {/* ── Shared Page Hero ───────────────────────── */}
       <HeroSection
         title="BNWO 12 Welfare Programs & 24 Projects"
+        accent="Welfare Programs"
         backgroundImage={programsHero}
         imagePosition="center"
       />

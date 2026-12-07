@@ -85,7 +85,7 @@ const Contact = () => {
         <div className="contact-hero-shade" aria-hidden="true"></div>
         <div className="contact-hero-content">
           <div className="container">
-            <h1 id="contact-hero-title" className="contact-hero-title">Contact Us</h1>
+            <h1 id="contact-hero-title" className="contact-hero-title">Contact <span className="contact-hero-title-accent">Us</span></h1>
           </div>
         </div>
       </section>

@@ -15,6 +15,7 @@ const CouncilsOverview = () => {
     <CouncilPage>
       <HeroSection
         title="BNWO Councils"
+        accent="Councils"
         backgroundImage="/images/hero-councils.jpg"
         imagePosition="center 90%"
       />

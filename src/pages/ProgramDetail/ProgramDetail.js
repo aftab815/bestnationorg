@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, Link, useLocation } from 'react-router-dom';
 import ActionButton from '../../components/common/ActionButton';
 import { getProgramById, getPrograms } from '../../config/programs';
@@ -11,6 +11,7 @@ const ProgramDetail = () => {
   const { programId } = useParams();
   const { hash } = useLocation();
   const { openForm } = useFormModal();
+  const [highlightedProjectId, setHighlightedProjectId] = useState('');
 
   const program = getProgramById(programId);
   const allPrograms = getPrograms();
@@ -20,17 +21,23 @@ const ProgramDetail = () => {
   useEffect(() => {
     if (!hash) {
       window.scrollTo(0, 0);
+      setHighlightedProjectId('');
       return;
     }
     const targetId = hash.slice(1);
-    const timer = setTimeout(() => {
+    setHighlightedProjectId(targetId);
+    const scrollTimer = setTimeout(() => {
       const element = document.getElementById(targetId);
       if (element) {
         element.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }, 60);
+    const highlightTimer = setTimeout(() => setHighlightedProjectId(''), 1500);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(scrollTimer);
+      clearTimeout(highlightTimer);
+    };
   }, [hash, programId]);
 
   if (!program) {
@@ -122,10 +129,10 @@ const ProgramDetail = () => {
 
               return (
                 <section
-                  key={project.id}
-                  id={project.id}
-                  className="program-project-card"
-                  aria-labelledby={`heading-${project.id}`}
+                        key={project.id}
+                        id={project.id}
+                        className={`program-project-card${highlightedProjectId === project.id ? ' program-project-card--highlighted' : ''}`}
+                        aria-labelledby={`heading-${project.id}`}
                 >
                   <div className="program-project__header">
                     <span className="program-project__badge">

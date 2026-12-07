@@ -23,6 +23,7 @@ const Parliament = () => {
     <div className="parliament-page">
       <HeroSection
         title="9-Tier Council Structure"
+        accent="Structure"
         backgroundImage="/images/tier-structure-hero.jpg"
       />
 

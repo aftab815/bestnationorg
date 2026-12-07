@@ -718,12 +718,13 @@
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(8, 35, 28, 0) 50%,
-    rgba(8, 35, 28, 0.18) 70%,
-    rgba(8, 35, 28, 0.55) 100%
-  );
+  background: var(--hero-shade-left);
+}
+
+@media (max-width: 767px) {
+  .contact-hero-shade {
+    background: var(--hero-shade-left-mobile);
+  }
 }
 
 .contact-hero-content {
@@ -735,6 +736,7 @@
 }
 
 .contact-hero-title {
+  max-width: min(46vw, 640px);
   margin: 0;
   color: #ffffff !important;
   font-family: var(--font-body) !important;
@@ -743,6 +745,16 @@
   letter-spacing: -0.5px;
   line-height: 1.1;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.contact-hero-title-accent {
+  color: var(--hero-accent);
+}
+
+@media (max-width: 767px) {
+  .contact-hero-title {
+    max-width: 100%;
+  }
 }
 
 @media (max-width: 768px) {

@@ -1,5 +1,6 @@
 import React from 'react';
 import ActionButton from '../../components/common/ActionButton';
+import HeroSection from '../../components/HeroSection/HeroSection';
 import Stats from '../../components/Stats/Stats';
 import CTA from '../../components/CTA/CTA';
 import Newsletter from '../../components/Newsletter/Newsletter';
@@ -15,34 +16,11 @@ const allProjects = [
 const WhatWeDo = () => {
   return (
     <div className="whatwedo-page">
-      {/* ── Bespoke Modern WhatWeDo Hero ───────────── */}
-      <section className="wwd-hero-modern">
-        <div className="wwd-hero-bg">
-          <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1600&q=80" alt="BNWO What We Do" />
-          <div className="wwd-hero-overlay"></div>
-        </div>
-        <div className="container">
-          <div className="wwd-hero-content">
-            <div className="wwd-hero-badge">
-              <span className="live-pulse-dot"></span>
-              <span>Strategic Uplift &bull; 4 Pillars of Welfare</span>
-            </div>
-            <h1>Our Work &amp; National Impact</h1>
-            <p>
-              BNWO delivers 12 core welfare programs through 24 specialized project committees,
-              building resilient communities, emergency medical care, and poverty-alleviation channels across Pakistan.
-            </p>
-            <div className="wwd-hero-actions">
-              <ActionButton href="#focus-areas" variant="dark" size="md" icon="fas fa-arrow-down">
-                Explore Focus Areas
-              </ActionButton>
-              <ActionButton to="/programs" variant="ghost" size="md" icon="fas fa-hand-holding-heart">
-                12 Core Programs
-              </ActionButton>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroSection
+        title="Our Work & National Impact"
+        accent="Impact"
+        backgroundImage="/images/hero-what-we-do.jpg"
+      />
 
       {/* ── Focus Areas ────────────────── */}
       <section className="wwd-intro">
@@ -50,7 +28,7 @@ const WhatWeDo = () => {
           <div className="section-title">
             <h2>Core Focus Areas</h2>
             <div className="underline"></div>
-            <p>Our work is anchored in three pillars of community transformation</p>
+            <p>BNWO work is anchored in three pillars of community transformation</p>
           </div>
           <div className="wwd-focus-grid">
             {focusAreas.map((area) => (
@@ -95,7 +73,7 @@ const WhatWeDo = () => {
       <section className="wwd-approach">
         <div className="container">
           <div className="section-title">
-            <h2>Our Delivery Approach</h2>
+            <h2>BNWO Delivery Approach</h2>
             <div className="underline"></div>
             <p>Program delivery through the Council–Committee accountability chain</p>
           </div>

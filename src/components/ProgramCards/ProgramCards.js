@@ -27,13 +27,13 @@ const ProgramCards = ({ gridId, titleLevel = 'h2', programs }) => {
             <ul className="program-card__projects">
               {program.projects.map((project) => (
                 <li key={project.id} className="program-card__project">
-                  <span className="program-card__project-marker" aria-hidden="true"></span>
                   <Link
                     to={`/programs/${program.id}#${project.id}`}
                     className="program-card__project-link"
                     aria-label={`${project.name}, project of ${program.name}`}
                   >
-                    {project.name}
+                    <span className="program-card__project-name">{project.name}</span>
+                    <span className="program-card__project-arrow" aria-hidden="true">&rarr;</span>
                   </Link>
                 </li>
               ))}
@@ -41,10 +41,10 @@ const ProgramCards = ({ gridId, titleLevel = 'h2', programs }) => {
             <div className="program-card__footer">
               <Link
                 to={`/programs/${program.id}`}
-                className="program-card__cta-text"
+                className="program-card__view-button"
                 aria-label={`View ${program.name}`}
               >
-                View Program <span className="program-card__cta-arrow" aria-hidden="true">&rarr;</span>
+                View Program<span className="program-card__view-arrow" aria-hidden="true">&rarr;</span>
               </Link>
               <Link
                 to={`/?donate=1&program=${program.id}`}

@@ -16,7 +16,7 @@ const HERO_CONTENT = {
   },
   primaryCta: { label: 'Donate Now', to: '/?donate=1' },
   secondaryCta: { label: 'View Programs', to: '/programs' },
-  trustStrip: '7-Tier Governance \u00b7 24 Committees \u00b7 Transparent Impact',
+  trustStrip: '9-Tier Governance \u00b7 24 Committees \u00b7 Transparent Impact',
 };
 
 const HomeHero = () => {
@@ -89,6 +89,8 @@ const HomeHero = () => {
             />
           </div>
         </div>
+
+        <div className="home-hero__shade" aria-hidden="true"></div>
 
         <DonationCard
           open={isDonationOpen}

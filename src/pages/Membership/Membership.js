@@ -14,6 +14,7 @@ const Membership = () => {
     <div className="membership-page">
       <HeroSection
         title="Membership & Fee Structure"
+        accent="Structure"
         backgroundImage="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1600&q=80"
       />
 

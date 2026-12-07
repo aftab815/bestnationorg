@@ -1,6 +1,7 @@
 import React from 'react';
 import ActionButton from '../../components/common/ActionButton';
 import HeroSection from '../../components/HeroSection/HeroSection';
+import FounderCaption from '../../components/FounderCaption/FounderCaption';
 import Stats from '../../components/Stats/Stats';
 import CTA from '../../components/CTA/CTA';
 import Newsletter from '../../components/Newsletter/Newsletter';
@@ -20,6 +21,7 @@ const About = () => {
       {/* ── Shared Page Hero ───────────────────────── */}
       <HeroSection
         title="About Us"
+        accent="Us"
         backgroundImage={aboutHero}
         imagePosition="center top"
       />
@@ -51,11 +53,21 @@ const About = () => {
               <div className="modern-frame-wrapper">
                 <div className="modern-frame__glow"></div>
                 <div className="modern-frame__ring">
-                  <div className="side-card">
-                    <img src={flettisEventImage} alt="BNWO Community Event" className="side-card__img" />
-                    <div className="side-card__overlay"></div>
-
-                  </div>
+                  <figure className="about-founder-figure">
+                    <div className="side-card">
+                      <img src={flettisEventImage} alt="BNWO Community Event" className="side-card__img" />
+                      <div className="side-card__overlay"></div>
+                    </div>
+                    <FounderCaption
+                      people={[
+                        {
+                          name: 'Ulfat Rasool',
+                          role: 'Founder & Chairman',
+                          
+                        },
+                      ]}
+                    />
+                  </figure>
                 </div>
               </div>
             </div>
@@ -110,7 +122,7 @@ const About = () => {
                 <div className="exec-pillar-icon"><i className="fas fa-sitemap"></i></div>
                 <div>
                   <strong>Governance</strong>
-                  <span>7 Council Tiers</span>
+                  <span>9 Council Tiers</span>
                 </div>
               </div>
               <div className="exec-pillar-item">
@@ -153,7 +165,7 @@ const About = () => {
                   <i className="fas fa-check-circle"></i> 100% Transparent Governance
                 </div>
                 <div className="org-highlight-pill">
-                  <i className="fas fa-check-circle"></i> 7-Tier Council Model
+                  <i className="fas fa-check-circle"></i> 9-Tier Council Model
                 </div>
                 <div className="org-highlight-pill">
                   <i className="fas fa-check-circle"></i> 24 Specialized Committees
@@ -187,8 +199,8 @@ const About = () => {
               <div className="vm-card-icon">
                 <i className="fas fa-eye"></i>
               </div>
-              <span className="vm-card-tag">Our Future Outlook</span>
-              <h3>Our Vision</h3>
+              <span className="vm-card-tag">BNWO Future Outlook</span>
+              <h3>BNWO Vision</h3>
               <p>{visionStatement}</p>
             </div>
 
@@ -197,7 +209,7 @@ const About = () => {
                 <i className="fas fa-bullseye"></i>
               </div>
               <span className="vm-card-tag">Our Daily Commitment</span>
-              <h3>Our Mission</h3>
+              <h3>BNWO Mission</h3>
               <p>{missionStatement}</p>
             </div>
           </div>
@@ -209,7 +221,7 @@ const About = () => {
         <div className="container">
           <div className="section-title">
             <span className="section-kicker">Guiding Principles</span>
-            <h2>Our Core Values</h2>
+            <h2>BNWO Core Values</h2>
             <div className="underline"></div>
             <p>The foundational ethics driving every decision and community engagement</p>
           </div>
@@ -259,9 +271,9 @@ const About = () => {
         <div className="container">
           <div className="parliament-cta-inner">
             <div className="parliament-cta-text">
-              <h2>Explore Our Governance & Committee Network</h2>
+              <h2>Explore BNWO Governance & Committee Network</h2>
               <p>
-                Discover how BNWO operates through transparent 7-tier Councils
+                Discover how BNWO operates through transparent 9-tier Councils
                 and 24 thematic Project Committees to ensure local accountability.
               </p>
             </div>

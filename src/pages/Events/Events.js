@@ -51,6 +51,7 @@ const Events = () => {
       {/* ── Shared Page Hero ───────────────────────── */}
       <HeroSection
         title="BNWO Events"
+        accent="Events"
         backgroundImage={eventsHeroImage}
         imagePosition="center"
       />
