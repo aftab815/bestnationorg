@@ -289,7 +289,7 @@ export const services = allPrograms.slice(0, 6).map((p) => ({
 }));
 
 /* ──────────────────────────────────────────────
-   7-TIER PARLIAMENT STRUCTURE
+   9-TIER PARLIAMENT STRUCTURE
    ────────────────────────────────────────────── */
 export const parliamentTiers = {
   international: [

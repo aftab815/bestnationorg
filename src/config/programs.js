@@ -96,9 +96,9 @@ export const PROGRAMS = [
   },
   {
     id: 'prog-12',
-    name: 'Nikah Flah Program',
+    name: 'Nikah Falah Program',
     projects: [
-      { id: 'proj-12-a', name: 'Nikah Falahi' },
+      { id: 'proj-12-a', name: 'Nikah Falah' },
       { id: 'proj-12-b', name: 'SME Program' },
     ],
   },

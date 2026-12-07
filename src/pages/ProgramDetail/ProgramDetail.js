@@ -194,7 +194,7 @@ const ProgramDetail = () => {
                         to={`/?donate=1&program=${program.id}`}
                         variant="primary"
                         size="md"
-                        className="program-project__action-btn"
+                        icon="fas fa-heart"
                         aria-label={`Donate to ${project.name}`}
                       >
                         Donate
@@ -202,7 +202,7 @@ const ProgramDetail = () => {
                       <ActionButton
                         variant="primary"
                         size="md"
-                        className="program-project__action-btn"
+                        icon="fas fa-user-plus"
                         onClick={() =>
                           openForm('volunteer', {
                             source: 'program-page-volunteer',
@@ -216,7 +216,7 @@ const ProgramDetail = () => {
                       <ActionButton
                         variant="primary"
                         size="md"
-                        className="program-project__action-btn"
+                        icon="fas fa-handshake"
                         onClick={() =>
                           openForm('beneficiary', {
                             source: 'program-page-beneficiary',
