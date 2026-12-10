@@ -139,7 +139,7 @@ const Navbar = () => {
                     <Link to="/parliament" className="dropdown-link">
                       <div className="dropdown-icon dropdown-icon--blue"><i className="fas fa-landmark"></i></div>
                       <div>
-                        <strong>7-Tier Council</strong>
+                        <strong>9-Tier Council</strong>
                         <small>World to local tiers</small>
                       </div>
                     </Link>

@@ -58,7 +58,6 @@ function ScrollManager() {
       '.parl-tier-card',
       '.involved-card',
       '.wwd-focus-card',
-      '.wwd-project-card',
       '.approach-card',
       '.timeline-item',
       '.value-card',
