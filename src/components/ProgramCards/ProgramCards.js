@@ -3,14 +3,35 @@ import { Link } from 'react-router-dom';
 import { getPrograms } from '../../config/programs';
 import './ProgramCards.css';
 
-const ProgramCards = ({ gridId, titleLevel = 'h2', programs }) => {
+const ProgramCards = ({ gridId, titleLevel = 'h2', programs, showMedia = false }) => {
   const items = programs || getPrograms();
   const TitleTag = titleLevel === 'h3' ? 'h3' : 'h2';
 
   return (
     <div className="programs-grid" id={gridId}>
       {items.map((program, index) => (
-        <article key={program.id} id={program.id} className="program-card">
+        <article
+          key={program.id}
+          id={program.id}
+          className={`program-card${showMedia ? ' program-card--media' : ''}`}
+        >
+          {showMedia ? (
+            <div className={`program-card__media${program.image ? '' : ' program-card__media--placeholder'}`}>
+              {program.image ? (
+                <img
+                  src={program.image}
+                  alt={program.imageAlt || `${program.name} program image`}
+                  loading="lazy"
+                  decoding="async"
+                  style={{ objectPosition: program.imagePosition || 'center 30%' }}
+                />
+              ) : (
+                <span className="program-card__media-placeholder" aria-hidden="true">
+                  <i className="fas fa-image"></i>
+                </span>
+              )}
+            </div>
+          ) : null}
           <span className="program-card__number">{String(index + 1).padStart(2, '0')}</span>
           <div className="program-card__heading">
             <TitleTag className="program-card__title">

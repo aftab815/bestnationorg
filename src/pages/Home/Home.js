@@ -95,7 +95,7 @@ const Home = () => {
           <div className="section-title">
             <h2>BNWO 12 Programs and 24 Projects</h2>
           </div>
-          <ProgramCards titleLevel="h3" />
+          <ProgramCards titleLevel="h3" showMedia />
           <div className="home-programs-cards__cta">
             <ActionButton to="/programs" variant="secondary" size="md" icon="fas fa-arrow-right">
               View All Programs

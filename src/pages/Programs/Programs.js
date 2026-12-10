@@ -51,7 +51,7 @@ const Programs = () => {
           <p className="programs-intro">
             {programCount} Programs &middot; {projectCount} Projects
           </p>
-          <ProgramCards gridId="programs-grid" />
+          <ProgramCards gridId="programs-grid" showMedia />
         </div>
       </section>
 

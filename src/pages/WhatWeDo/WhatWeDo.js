@@ -45,7 +45,7 @@ const WhatWeDo = () => {
             <div className="underline"></div>
             <p>These programs are actively running and delivering measurable impact</p>
           </div>
-          <ProgramCards />
+          <ProgramCards showMedia />
           <div style={{ textAlign: 'center', marginTop: '40px' }}>
             <ActionButton to="/programs" variant="dark" size="md" icon="fas fa-arrow-right">
               View Detailed Programs
