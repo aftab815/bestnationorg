@@ -435,6 +435,17 @@ export const accountabilityChain = [
   },
 ];
 
+export const governanceChain = [
+  ...accountabilityChain.slice(0, 2),
+  {
+    step: 3,
+    title: "Grassroots Councils",
+    subtitle: "Participation & Outreach",
+    logos: [ucLogo, ucLogo, ucLogo],
+    logoAlts: ["Youth Councils logo", "Women Councils logo", "Men’s Councils logo"],
+  },
+];
+
 export const stats = [
   { id: "stat1", icon: "fas fa-users", target: 12000, label: "Lives Reached" },
   { id: "stat2", icon: "fas fa-project-diagram", target: 12, label: "Core Welfare Programs" },

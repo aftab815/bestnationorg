@@ -137,6 +137,16 @@ function App() {
               path="/councils/national/division/:divisionId"
               element={<DivisionCouncilDetail />}
             />
+            <Route
+              path="/councils/national/district"
+              element={
+                <CouncilComingSoon
+                  title="District Councils"
+                  kicker="National Councils"
+                  subtitle="District-level councils are being prepared to strengthen local coordination and service delivery."
+                />
+              }
+            />
             <Route path="/councils/national/tehsil" element={<TehsilCouncils />} />
             <Route
               path="/councils/national/tehsil/:tehsilId"
@@ -149,6 +159,16 @@ function App() {
                   title="Union Councils"
                   kicker="National Councils"
                   subtitle="Union-level councils with women and men council activity."
+                />
+              }
+            />
+            <Route
+              path="/councils/national/union/youth"
+              element={
+                <CouncilComingSoon
+                  title="Youth Councils"
+                  kicker="Union Councils"
+                  subtitle="Union-level youth councils supporting young people's participation and local service."
                 />
               }
             />

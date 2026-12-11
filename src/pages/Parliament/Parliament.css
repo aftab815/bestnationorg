@@ -43,9 +43,10 @@
 
 .formation-cards-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 36px;
   margin-top: 40px;
+  align-items: stretch;
 }
 
 .formation-pillar-card {
@@ -60,11 +61,21 @@
 }
 
 .formation-card--international {
+  --formation-color: var(--primary);
+  --formation-surface: var(--primary-surface);
   border-top: 5px solid var(--primary);
 }
 
 .formation-card--local {
+  --formation-color: var(--accent);
+  --formation-surface: var(--accent-surface);
   border-top: 5px solid var(--accent);
+}
+
+.formation-card--grassroots {
+  --formation-color: var(--secondary);
+  --formation-surface: var(--secondary-surface);
+  border-top: 5px solid var(--secondary);
 }
 
 .formation-pillar-card:hover {
@@ -74,9 +85,15 @@
 
 .formation-card-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 18px;
+  gap: 14px 18px;
   margin-bottom: 16px;
+}
+
+.formation-card-heading {
+  flex: 1 1 150px;
+  min-width: 0;
 }
 
 .formation-icon-wrap {
@@ -87,34 +104,6 @@
   place-items: center;
   font-size: 1.4rem;
   flex-shrink: 0;
-}
-
-.formation-card--international .formation-icon-wrap {
-  background: var(--primary-surface);
-  color: var(--primary);
-}
-
-.formation-card--local .formation-icon-wrap {
-  background: var(--accent-surface);
-  color: var(--accent);
-}
-
-.formation-icon-wrap--logo {
-  width: 62px;
-  height: 62px;
-  background: transparent !important;
-  border-radius: 50%;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.12));
-}
-
-.formation-tier-logo-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
 }
 
 .formation-icon-wrap--local-group {
@@ -131,7 +120,9 @@
 .formation-local-logo {
   width: 48px;
   height: 48px;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.12));
   transition: transform var(--transition-fast);
 }
@@ -151,50 +142,87 @@
 }
 
 .formation-card-header h3 {
-  font-size: 1.35rem;
+  font-size: clamp(1.15rem, 1.2vw, 1.3rem);
   color: var(--navy-950);
   margin: 0;
-}
-
-.formation-subhead {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--primary);
-  margin-bottom: 18px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--border-subtle);
 }
 
 .formation-body-text {
   font-size: 0.96rem;
   color: var(--slate-700);
   line-height: 1.7;
-  margin-bottom: 24px;
+  margin-bottom: 0;
 }
 
-.formation-features {
+.formation-links {
   display: flex;
   flex-direction: column;
-  gap: 10px;
   margin-top: auto;
   padding-top: 20px;
   border-top: 1px solid var(--border-subtle);
 }
 
-.formation-feat-item {
+.formation-link {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 0.84rem;
-  font-weight: 700;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border-subtle);
   color: var(--navy-950);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background var(--transition-fast), color var(--transition-fast);
 }
 
-.formation-card--international .formation-feat-item i {
-  color: var(--primary);
+.formation-link:last-child {
+  border-bottom: 0;
 }
-.formation-card--local .formation-feat-item i {
-  color: var(--accent);
+
+.formation-link:hover,
+.formation-link:focus-visible {
+  background: var(--formation-surface);
+  color: var(--formation-color);
+  text-decoration: none;
+}
+
+.formation-link:focus-visible {
+  outline: 2px solid var(--formation-color);
+  outline-offset: 2px;
+}
+
+.formation-link-chevron {
+  flex-shrink: 0;
+  color: var(--formation-color);
+  font-size: 0.75rem;
+  transition: transform var(--transition-fast);
+}
+
+.formation-link:hover .formation-link-chevron,
+.formation-link:focus-visible .formation-link-chevron {
+  transform: translateX(3px);
+}
+
+@media (max-width: 1099px) and (min-width: 700px) {
+  .formation-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .formation-pillar-card:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 699px) {
+  .formation-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .formation-pillar-card:nth-child(3) {
+    grid-column: auto;
+  }
 }
 
 .formation-strategic-callout {
@@ -442,6 +470,15 @@
   gap: 24px;
 }
 
+.chain-flow-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--slate-400);
+  font-size: 1rem;
+  padding: 2px 0;
+}
+
 .chain-flow-item {
   background: var(--bg-main);
   border: 1px solid var(--border-light);
@@ -606,9 +643,6 @@
 
 /* ── RESPONSIVE ────────────────────────── */
 @media (max-width: 1024px) {
-  .formation-cards-grid {
-    grid-template-columns: 1fr;
-  }
   .bearers-grid {
     grid-template-columns: repeat(2, 1fr);
   }

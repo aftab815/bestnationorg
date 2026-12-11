@@ -1,5 +1,7 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import ActionButton from '../../components/common/ActionButton';
+import AccountabilityChain from '../../components/AccountabilityChain/AccountabilityChain';
 import HeroSection from '../../components/HeroSection/HeroSection';
 import CTA from '../../components/CTA/CTA';
 import Newsletter from '../../components/Newsletter/Newsletter';
@@ -7,14 +9,86 @@ import { useFormModal } from '../../components/getInvolved/FormModalProvider';
 import {
   parliamentTiers,
   eligibilityCriteria,
-  accountabilityChain,
   registrationFormUrl,
 } from '../../data/siteData';
 import worldParliamentImg from '../../assets/world parliament.png';
+import worldStatesImg from '../../assets/world states.png';
+import worldCitiesImg from '../../assets/world_cities.png';
 import divisionalImg from '../../assets/divisional.png';
 import districtImg from '../../assets/district.png';
 import tehsilImg from '../../assets/tehsil.png';
+import unionCouncilImg from '../../assets/uc.png';
 import './Parliament.css';
+
+const governanceLevels = [
+  {
+    id: 'international',
+    cardClass: 'formation-card--international',
+    eyebrow: 'Top-Tier Governance',
+    title: 'International-Level Councils',
+    visuals: [
+      { src: worldParliamentImg, alt: 'World Council Emblem' },
+      { src: worldStatesImg, alt: 'World Country Council Emblem' },
+      { src: worldCitiesImg, alt: 'World City Council Emblem' },
+    ],
+    paragraph: (
+      <>
+        Constituted for <strong>strategic decision-making, policy direction, national/international partnerships</strong>,
+        and large-scale fundraising that finances BNWO&rsquo;s twelve core programs.
+      </>
+    ),
+    items: [
+      { label: 'World Councils', to: '/councils/international/world' },
+      { label: 'World Country Councils', to: '/councils/international/state' },
+      { label: 'World City Councils', to: '/councils/international/city' },
+    ],
+  },
+  {
+    id: 'national',
+    cardClass: 'formation-card--local',
+    eyebrow: 'National Execution',
+    title: 'National-Level Councils',
+    visuals: [
+      { src: divisionalImg, alt: 'Divisional Council' },
+      { src: districtImg, alt: 'District Council' },
+      { src: tehsilImg, alt: 'Tehsil Council' },
+    ],
+    paragraph: (
+      <>
+        Constituted alongside affiliated Project Committees for <strong>direct project execution</strong> &mdash;
+        translating strategy and funding into on-the-ground delivery, community mobilization, and beneficiary support.
+      </>
+    ),
+    items: [
+      { label: 'Divisional Councils', to: '/councils/national/division' },
+      { label: 'District Councils', to: '/councils/national/district' },
+      { label: 'Tehsil Councils', to: '/councils/national/tehsil' },
+    ],
+  },
+  {
+    id: 'grassroots',
+    cardClass: 'formation-card--grassroots',
+    eyebrow: 'Grassroots Participation',
+    title: 'Grassroots-Level Councils',
+    visuals: [
+      { src: unionCouncilImg, alt: 'Youth Councils logo' },
+      { src: unionCouncilImg, alt: 'Women Councils logo' },
+      { src: unionCouncilImg, alt: 'Men’s Councils logo' },
+    ],
+    paragraph: (
+      <>
+        Formed inside neighbourhoods, villages and union councils to bring young people, women and men into organised,
+        accountable service. These councils identify local needs, mobilise volunteers and carry BNWO&rsquo;s programs
+        and Project Committee work to the doorstep of the communities that need it most.
+      </>
+    ),
+    items: [
+      { label: 'Youth Councils', to: '/councils/national/union/youth' },
+      { label: 'Women Councils', to: '/councils/national/union/women' },
+      { label: 'Men’s Councils', to: '/councils/national/union/men' },
+    ],
+  },
+];
 
 const Parliament = () => {
   const { openForm } = useFormModal();
@@ -35,66 +109,43 @@ const Parliament = () => {
             <h2>Three-Level council Formation Architecture</h2>
             <div className="underline"></div>
             <p className="formation-lead-desc">
-              BNWO&rsquo;s governance architecture is built on a clear division of purpose between its international and local tiers:
+              BNWO&rsquo;s governance architecture is built on a clear division of purpose across three tiers: world, national and grassroots.
             </p>
           </div>
 
           <div className="formation-cards-grid">
-            {/* International-Level Parliaments with World Parliament Emblem */}
-            <div className="formation-pillar-card formation-card--international">
-              <div className="formation-card-header">
-                <div className="formation-icon-wrap formation-icon-wrap--logo">
-                  <img src={worldParliamentImg} alt="World Council Emblem" className="formation-tier-logo-img" />
+            {governanceLevels.map((level) => (
+              <div key={level.id} className={`formation-pillar-card ${level.cardClass}`}>
+                <div className="formation-card-header">
+                  <div className="formation-icon-wrap formation-icon-wrap--local-group">
+                    {level.visuals.map((visual) => (
+                      <img
+                        key={visual.alt}
+                        src={visual.src}
+                        alt={visual.alt}
+                        title={visual.alt}
+                        className="formation-local-logo"
+                      />
+                    ))}
+                  </div>
+                  <div className="formation-card-heading">
+                    <span className="formation-tier-tag">{level.eyebrow}</span>
+                    <h3>{level.title}</h3>
+                  </div>
                 </div>
-                <div>
-                  <span className="formation-tier-tag">Top-Tier Governance</span>
-                  <h3>International-Level Councils</h3>
+                <div className="formation-body-text">
+                  <p>{level.paragraph}</p>
                 </div>
-              </div>
-              <p className="formation-subhead">
-                World Council &bull; World States Council &bull; World Cities Council
-              </p>
-              <div className="formation-body-text">
-                <p>
-                  Constituted for <strong>strategic decision-making, policy direction, national/international partnerships</strong>,
-                  and large-scale fundraising that finances BNWO&rsquo;s twelve core programs.
-                </p>
-              </div>
-              <div className="formation-features">
-                <div className="formation-feat-item"><i className="fas fa-check"></i> Strategic Vision &amp; Policy Direction</div>
-                <div className="formation-feat-item"><i className="fas fa-check"></i> Global Partnerships &amp; Institutional MOUs</div>
-                <div className="formation-feat-item"><i className="fas fa-check"></i> Flagship Financing for 12 Core Programs</div>
-              </div>
-            </div>
-
-            {/* Local-Level Parliaments with Divisional, District & Tehsil Logos */}
-            <div className="formation-pillar-card formation-card--local">
-              <div className="formation-card-header">
-                <div className="formation-icon-wrap formation-icon-wrap--local-group">
-                  <img src={divisionalImg} alt="Divisional Council" title="Divisional Council" className="formation-local-logo" />
-                  <img src={districtImg} alt="District Council" title="District Council" className="formation-local-logo" />
-                  <img src={tehsilImg} alt="Tehsil Council" title="Tehsil Council" className="formation-local-logo" />
-                </div>
-                <div>
-                  <span className="formation-tier-tag">Grassroots Execution</span>
-                  <h3>National-Level Councils</h3>
+                <div className="formation-links">
+                  {level.items.map((item) => (
+                    <Link key={item.to} to={item.to} className="formation-link">
+                      <span>{item.label}</span>
+                      <i className="fas fa-chevron-right formation-link-chevron" aria-hidden="true"></i>
+                    </Link>
+                  ))}
                 </div>
               </div>
-              <p className="formation-subhead">
-                Divisional &bull; District &bull; Tehsil Councils
-              </p>
-              <div className="formation-body-text">
-                <p>
-                  Constituted alongside affiliated Project Committees for <strong>direct project execution</strong> &mdash;
-                  translating strategy and funding into on-the-ground delivery, community mobilization, and beneficiary support.
-                </p>
-              </div>
-              <div className="formation-features">
-                <div className="formation-feat-item"><i className="fas fa-check"></i> Field-Level Program Delivery &amp; Execution</div>
-                <div className="formation-feat-item"><i className="fas fa-check"></i> Community Mobilization &amp; Need Assessment</div>
-                <div className="formation-feat-item"><i className="fas fa-check"></i> Direct Beneficiary Support &amp; Local Verification</div>
-              </div>
-            </div>
+            ))}
           </div>
 
           <div className="formation-strategic-callout">
@@ -262,45 +313,7 @@ const Parliament = () => {
       </section>
 
       {/* ── Transparency Workflow / Accountability Chain ────────── */}
-      <section className="parl-chain">
-        <div className="container">
-          <div className="section-title">
-            <span className="section-kicker">Transparency Workflow</span>
-            <h2>Accountability Chain</h2>
-            <div className="underline"></div>
-            <p>An unbroken chain of governance ensuring every resource translates into monitored, locally accountable action</p>
-          </div>
-          <div className="chain-flow">
-            {accountabilityChain.map((item, i) => (
-              <React.Fragment key={item.step}>
-                <div className="chain-flow-item">
-                  <div className="chain-step-badge">Step 0{item.step}</div>
-                  <div className="chain-flow-icon">
-                    {item.logos && item.logos.length === 1 ? (
-                      <img src={item.logos[0]} alt={item.title} className="chain-flow-logo" />
-                    ) : item.logos && item.logos.length > 1 ? (
-                      <div className="chain-flow-logo-group">
-                        {item.logos.map((logo, lIdx) => (
-                          <img key={lIdx} src={logo} alt={item.title} className="chain-flow-logo-sub" />
-                        ))}
-                      </div>
-                    ) : (
-                      <i className={item.icon}></i>
-                    )}
-                  </div>
-                  <h3>{item.title}</h3>
-                  <p>{item.subtitle}</p>
-                </div>
-                {i < accountabilityChain.length - 1 && (
-                  <div className="chain-flow-arrow">
-                    <i className="fas fa-chevron-right"></i>
-                  </div>
-                )}
-              </React.Fragment>
-            ))}
-          </div>
-        </div>
-      </section>
+      <AccountabilityChain intro="An unbroken chain of governance ensuring every resource translates into monitored, locally accountable action" />
 
       {/* ── Eligibility Criteria ────────────────── */}
       <section className="parl-eligibility">

@@ -31,13 +31,13 @@ const CouncilsOverview = () => {
             <div className="council-grid council-grid--3">
               <CouncilListCard
                 to="/councils/international/city"
-                title="City Councils"
+                title="World City Councils"
                 subtitle="Council activity in major cities"
                 badge="Coming soon"
               />
               <CouncilListCard
                 to="/councils/international/state"
-                title="State Councils"
+                title="World Country Councils"
                 subtitle="Council activity at state level"
               />
               <CouncilListCard
@@ -54,12 +54,18 @@ const CouncilsOverview = () => {
               <h2>National Councils</h2>
               <p>Every division and every tehsil has its own council.</p>
             </div>
-            <div className="council-grid council-grid--3">
+            <div className="council-grid council-grid--2">
               <CouncilListCard
                 to="/councils/national/division"
-                title="Division Councils"
+                title="Divisional Councils"
                 subtitle={`${divisionCount} councils across the divisions`}
                 badge={`${MEMBERS_PER_COUNCIL} members each`}
+              />
+              <CouncilListCard
+                to="/councils/national/district"
+                title="District Councils"
+                subtitle="District-level council activity"
+                badge="Coming soon"
               />
               <CouncilListCard
                 to="/councils/national/tehsil"
@@ -75,7 +81,13 @@ const CouncilsOverview = () => {
               />
             </div>
 
-            <div className="council-grid council-grid--2 council-grid--tight">
+            <div className="council-grid council-grid--3 council-grid--tight">
+              <CouncilListCard
+                to="/councils/national/union/youth"
+                title="Youth Councils"
+                subtitle="Union-level youth council activity"
+                badge="Coming soon"
+              />
               <CouncilListCard
                 to="/councils/national/union/women"
                 title="Women Councils"
@@ -84,7 +96,7 @@ const CouncilsOverview = () => {
               />
               <CouncilListCard
                 to="/councils/national/union/men"
-                title="Men Councils"
+                title="Men's Councils"
                 subtitle="Union-level men council activity"
                 badge="Coming soon"
               />

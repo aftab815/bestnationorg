@@ -62,7 +62,7 @@ const About = () => {
                       people={[
                         {
                           name: 'Ulfat Rasool',
-                          role: 'Founder & Chairman',
+                          role: 'CEO & Chairman',
                           
                         },
                       ]}

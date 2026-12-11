@@ -265,7 +265,7 @@ const Navbar = () => {
                             <i className="fas fa-city" aria-hidden="true"></i>
                           </div>
                           <span className="submenu-toggle__text">
-                            <strong>City Councils</strong>
+                            <strong>World City Councils</strong>
                             <small>Coming soon</small>
                           </span>
                         </Link>
@@ -276,7 +276,7 @@ const Navbar = () => {
                             <i className="fas fa-map-marked-alt" aria-hidden="true"></i>
                           </div>
                           <span className="submenu-toggle__text">
-                            <strong>State Councils</strong>
+                            <strong>World Country Councils</strong>
                             <small>States &amp; provinces</small>
                           </span>
                         </Link>
@@ -329,8 +329,19 @@ const Navbar = () => {
                             <i className="fas fa-landmark" aria-hidden="true"></i>
                           </div>
                           <span className="submenu-toggle__text">
-                            <strong>Division Councils</strong>
+                            <strong>Divisional Councils</strong>
                             <small>Full list of divisions</small>
+                          </span>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/councils/national/district" className="dropdown-link">
+                          <div className="dropdown-icon dropdown-icon--green">
+                            <i className="fas fa-building" aria-hidden="true"></i>
+                          </div>
+                          <span className="submenu-toggle__text">
+                            <strong>District Councils</strong>
+                            <small>Coming soon</small>
                           </span>
                         </Link>
                       </li>
@@ -374,6 +385,17 @@ const Navbar = () => {
                         </button>
                         <ul className="dropdown-submenu">
                           <li>
+                            <Link to="/councils/national/union/youth" className="dropdown-link">
+                              <div className="dropdown-icon dropdown-icon--green">
+                                <i className="fas fa-user-graduate" aria-hidden="true"></i>
+                              </div>
+                              <span className="submenu-toggle__text">
+                                <strong>Youth Councils</strong>
+                                <small>Coming soon</small>
+                              </span>
+                            </Link>
+                          </li>
+                          <li>
                             <Link to="/councils/national/union/women" className="dropdown-link">
                               <div className="dropdown-icon dropdown-icon--amber">
                                 <i className="fas fa-female" aria-hidden="true"></i>
@@ -390,8 +412,8 @@ const Navbar = () => {
                                 <i className="fas fa-male" aria-hidden="true"></i>
                               </div>
                               <span className="submenu-toggle__text">
-                                <strong>Men Councils</strong>
-                                <small>Coming soon</small>
+                                  <strong>Men&rsquo;s Councils</strong>
+                                  <small>Coming soon</small>
                               </span>
                             </Link>
                           </li>
@@ -650,13 +672,13 @@ const Navbar = () => {
                         <li>
                           <Link to="/councils/international/city" onClick={closeMobileMenu} className={isActive('/councils/international/city') ? 'active' : ''}>
                             <img src={siteLogo} alt="" className="mobile-sub-logo-thumb" />
-                            <span>City Councils</span>
+                            <span>World City Councils</span>
                           </Link>
                         </li>
                         <li>
                           <Link to="/councils/international/state" onClick={closeMobileMenu} className={isActive('/councils/international/state') ? 'active' : ''}>
                             <img src={siteLogo} alt="" className="mobile-sub-logo-thumb" />
-                            <span>State Councils</span>
+                            <span>World Country Councils</span>
                           </Link>
                         </li>
                         <li>
@@ -689,7 +711,13 @@ const Navbar = () => {
                         <li>
                           <Link to="/councils/national/division" onClick={closeMobileMenu} className={isActive('/councils/national/division') ? 'active' : ''}>
                             <img src={siteLogo} alt="" className="mobile-sub-logo-thumb" />
-                            <span>Division Councils</span>
+                            <span>Divisional Councils</span>
+                          </Link>
+                        </li>
+                        <li>
+                          <Link to="/councils/national/district" onClick={closeMobileMenu} className={isActive('/councils/national/district') ? 'active' : ''}>
+                            <img src={siteLogo} alt="" className="mobile-sub-logo-thumb" />
+                            <span>District Councils</span>
                           </Link>
                         </li>
                         <li>
@@ -716,6 +744,12 @@ const Navbar = () => {
                           {openSubmenus.union && (
                             <ul className="mobile-sub-menu mobile-sub-menu--nested">
                               <li>
+                                <Link to="/councils/national/union/youth" onClick={closeMobileMenu} className={isActive('/councils/national/union/youth') ? 'active' : ''}>
+                                  <img src={siteLogo} alt="" className="mobile-sub-logo-thumb" />
+                                  <span>Youth Councils</span>
+                                </Link>
+                              </li>
+                              <li>
                                 <Link to="/councils/national/union/women" onClick={closeMobileMenu} className={isActive('/councils/national/union/women') ? 'active' : ''}>
                                   <img src={siteLogo} alt="" className="mobile-sub-logo-thumb" />
                                   <span>Women Councils</span>
@@ -724,7 +758,7 @@ const Navbar = () => {
                               <li>
                                 <Link to="/councils/national/union/men" onClick={closeMobileMenu} className={isActive('/councils/national/union/men') ? 'active' : ''}>
                                   <img src={siteLogo} alt="" className="mobile-sub-logo-thumb" />
-                                  <span>Men Councils</span>
+                                  <span>Men&rsquo;s Councils</span>
                                 </Link>
                               </li>
                             </ul>
