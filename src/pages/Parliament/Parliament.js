@@ -27,12 +27,12 @@ const Parliament = () => {
         backgroundImage="/images/tier-structure-hero.jpg"
       />
 
-      {/* ── Two-Tier Formation Architecture Section ───── */}
+      {/* ── Three-Tier Formation Architecture Section ───── */}
       <section className="parl-formation-sec" id="formation-composition">
         <div className="container">
           <div className="section-title">
             <span className="section-kicker">Core Governance Structure</span>
-            <h2>Two-Tier Formation Architecture</h2>
+            <h2>Three-Level council Formation Architecture</h2>
             <div className="underline"></div>
             <p className="formation-lead-desc">
               BNWO&rsquo;s governance architecture is built on a clear division of purpose between its international and local tiers:
@@ -77,7 +77,7 @@ const Parliament = () => {
                 </div>
                 <div>
                   <span className="formation-tier-tag">Grassroots Execution</span>
-                  <h3>Local-Level Councils</h3>
+                  <h3>National-Level Councils</h3>
                 </div>
               </div>
               <p className="formation-subhead">
@@ -112,7 +112,7 @@ const Parliament = () => {
         <div className="container">
           <div className="section-title">
             <span className="section-kicker">Leadership Hierarchy</span>
-            <h2>Core Office-Bearers Structure</h2>
+            <h2>Core Office-Team Structure</h2>
             <div className="underline"></div>
             <p>
               Every Council, regardless of tier, is composed of the following core office-bearers, supplemented by tier-specific portfolios:
@@ -227,7 +227,7 @@ const Parliament = () => {
         <div className="container">
           <div className="section-title">
             <span className="section-kicker">Grassroots Execution</span>
-            <h2>Regional & Local Tiers</h2>
+            <h2>National Tiers</h2>
             <div className="underline"></div>
             <p>Direct project execution, community mobilization, and field-level beneficiary support</p>
           </div>
