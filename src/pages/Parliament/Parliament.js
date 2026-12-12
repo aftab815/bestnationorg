@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import ActionButton from '../../components/common/ActionButton';
 import AccountabilityChain from '../../components/AccountabilityChain/AccountabilityChain';
@@ -9,7 +9,6 @@ import { useFormModal } from '../../components/getInvolved/FormModalProvider';
 import {
   parliamentTiers,
   eligibilityCriteria,
-  registrationFormUrl,
 } from '../../data/siteData';
 import worldParliamentImg from '../../assets/world parliament.png';
 import worldStatesImg from '../../assets/world states.png';
@@ -25,7 +24,7 @@ const governanceLevels = [
     id: 'international',
     cardClass: 'formation-card--international',
     eyebrow: 'Top-Tier Governance',
-    title: 'International-Level Councils',
+    title: ' 3 World-Level Councils',
     visuals: [
       { src: worldParliamentImg, alt: 'World Council Emblem' },
       { src: worldStatesImg, alt: 'World Country Council Emblem' },
@@ -47,7 +46,7 @@ const governanceLevels = [
     id: 'national',
     cardClass: 'formation-card--local',
     eyebrow: 'National Execution',
-    title: 'National-Level Councils',
+    title: '3 National-Level Councils',
     visuals: [
       { src: divisionalImg, alt: 'Divisional Council' },
       { src: districtImg, alt: 'District Council' },
@@ -69,11 +68,11 @@ const governanceLevels = [
     id: 'grassroots',
     cardClass: 'formation-card--grassroots',
     eyebrow: 'Grassroots Participation',
-    title: 'Grassroots-Level Councils',
+    title: '3 Grassroots-Level Councils',
     visuals: [
       { src: unionCouncilImg, alt: 'Youth Councils logo' },
       { src: unionCouncilImg, alt: 'Women Councils logo' },
-      { src: unionCouncilImg, alt: 'Men’s Councils logo' },
+      { src: unionCouncilImg, alt: 'Menâ€™s Councils logo' },
     ],
     paragraph: (
       <>
@@ -85,7 +84,7 @@ const governanceLevels = [
     items: [
       { label: 'Youth Councils', to: '/councils/national/union/youth' },
       { label: 'Women Councils', to: '/councils/national/union/women' },
-      { label: 'Men’s Councils', to: '/councils/national/union/men' },
+      { label: 'Mens Councils', to: '/councils/national/union/men' },
     ],
   },
 ];
@@ -101,7 +100,7 @@ const Parliament = () => {
         backgroundImage="/images/tier-structure-hero.jpg"
       />
 
-      {/* ── Three-Tier Formation Architecture Section ───── */}
+      {/* â”€â”€ Three-Tier Formation Architecture Section â”€â”€â”€â”€â”€ */}
       <section className="parl-formation-sec" id="formation-composition">
         <div className="container">
           <div className="section-title">
@@ -158,7 +157,7 @@ const Parliament = () => {
         </div>
       </section>
 
-      {/* ── Core Office-Bearers Structure Section ──────── */}
+      {/* ΓöÇΓöÇ Core Office-Bearers Structure Section ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */}
       <section className="parl-bearers-sec" id="office-bearers">
         <div className="container">
           <div className="section-title">
@@ -234,7 +233,7 @@ const Parliament = () => {
         </div>
       </section>
 
-      {/* ── International Tier ─────────── */}
+      {/* ΓöÇΓöÇ International Tier ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */}
       <section className="parl-tier-section">
         <div className="container">
           <div className="section-title">
@@ -273,7 +272,7 @@ const Parliament = () => {
         </div>
       </section>
 
-      {/* ── National/Local Tier ────────── */}
+      {/* ΓöÇΓöÇ National/Local Tier ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */}
       <section className="parl-tier-section parl-tier-section--alt">
         <div className="container">
           <div className="section-title">
@@ -312,10 +311,10 @@ const Parliament = () => {
         </div>
       </section>
 
-      {/* ── Transparency Workflow / Accountability Chain ────────── */}
+      {/* ΓöÇΓöÇ Transparency Workflow / Accountability Chain ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */}
       <AccountabilityChain intro="An unbroken chain of governance ensuring every resource translates into monitored, locally accountable action" />
 
-      {/* ── Eligibility Criteria ────────────────── */}
+      {/* ΓöÇΓöÇ Eligibility Criteria ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */}
       <section className="parl-eligibility">
         <div className="container">
           <div className="eligibility-grid">
@@ -339,91 +338,8 @@ const Parliament = () => {
         </div>
       </section>
 
-      {/* ── Registration Form Download — Premium Dark Section ─────────── */}
-      <section className="parl-registration">
-        <div className="reg-floating-orb reg-orb-1"></div>
-        <div className="reg-floating-orb reg-orb-2"></div>
-        <div className="reg-floating-orb reg-orb-3"></div>
-        <div className="container">
-          <div className="reg-hero-header">
-            <div className="reg-badge">
-              <i className="fas fa-file-pdf"></i>
-              <span>Official Document</span>
-            </div>
-            <h2>Council Membership<br /><span>Registration Form</span></h2>
-            <p>Download, fill, and submit your application to join BNWO's structured governance network</p>
-          </div>
 
-          <div className="reg-steps-row">
-            <div className="reg-step-card">
-              <div className="reg-step-glow"></div>
-              <div className="reg-step-icon">
-                <i className="fas fa-cloud-download-alt"></i>
-              </div>
-              <div className="reg-step-num">Step 01</div>
-              <h4>Download Form</h4>
-              <p>Click below to get the official PDF registration form</p>
-            </div>
-
-            <div className="reg-step-connector">
-              <div className="reg-connector-line"></div>
-              <div className="reg-connector-dot"></div>
-            </div>
-
-            <div className="reg-step-card">
-              <div className="reg-step-glow"></div>
-              <div className="reg-step-icon">
-                <i className="fas fa-pen-fancy"></i>
-              </div>
-              <div className="reg-step-num">Step 02</div>
-              <h4>Fill Your Details</h4>
-              <p>Complete all fields with accurate personal information</p>
-            </div>
-
-            <div className="reg-step-connector">
-              <div className="reg-connector-line"></div>
-              <div className="reg-connector-dot"></div>
-            </div>
-
-            <div className="reg-step-card">
-              <div className="reg-step-glow"></div>
-              <div className="reg-step-icon">
-                <i className="fas fa-building"></i>
-              </div>
-              <div className="reg-step-num">Step 03</div>
-              <h4>Submit at Headquarter</h4>
-              <p>Bring your completed form to BNWO Headquarter, Lahore</p>
-            </div>
-          </div>
-
-          <div className="reg-download-area">
-            <a
-              href={registrationFormUrl}
-              download="BNWO_Registration_Form.pdf"
-              className="reg-download-btn"
-            >
-              <span className="reg-btn-shimmer"></span>
-              <i className="fas fa-download"></i>
-              <span>Download Registration Form</span>
-              <span className="reg-btn-tag">PDF</span>
-            </a>
-          </div>
-
-          <div className="reg-hq-strip">
-            <div className="reg-hq-item">
-              <i className="fas fa-map-marker-alt"></i>
-              <span>60-A, Street No. 5, Model Town Link Road, G.E.C.H.S. Phase 2, Lahore</span>
-            </div>
-            <div className="reg-hq-divider"></div>
-            <div className="reg-hq-item">
-              <i className="fas fa-phone-alt"></i>
-              <span>0321-4190008 &nbsp;|&nbsp; 0321-7777011</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Join CTA ───────────────────── */}
+      {/* ΓöÇΓöÇ Join CTA ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */}
       <section className="parl-join">
         <div className="container" style={{ textAlign: 'center' }}>
           <h2>Join Best Nation Councils</h2>

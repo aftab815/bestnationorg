@@ -10,8 +10,6 @@ import tehsilLogo from '../assets/tehsil.png';
 import ucLogo from '../assets/uc.png';
 import siteLogo from '../assets/logo.png';
 
-/* Registration Form PDF */
-import registrationFormPDF from '../assets/Registerartion Form.pdf';
 
 /* Amanah Mall Existing Images */
 import amanah1 from '../assets/amanah mall/amana mal 1.JPG';
@@ -246,8 +244,6 @@ export const parliamentTiers = {
     },
   ],
 };
-
-export const registrationFormUrl = registrationFormPDF;
 
 export const allParliamentTiers = [
   ...parliamentTiers.international,

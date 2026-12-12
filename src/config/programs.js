@@ -31,7 +31,7 @@ export const PROGRAMS = [
   {
     id: 'prog-3',
     image: '/images/parents-teachers-empowerment.jpg',
-    imagePosition: 'center 50%',
+    imagePosition: '4% 50%',
     imageAlt: 'Trainer addressing parents and teachers in a training session',
     name: 'Parents & Teachers Empowerment & Elimination of Feelings of Depression',
     projects: [
@@ -107,7 +107,9 @@ export const PROGRAMS = [
   },
   {
     id: 'prog-10',
-    image: null,
+    image: '/images/traders-industrialists.jpg',
+    imagePosition: 'center 50%',
+    imageAlt: 'Stacked plastic bottles and recyclable materials at a recycling center',
     name: 'Traders & Industrialist Empowerment & Recycling Industry Program',
     projects: [
       { id: 'proj-10-a', name: 'Traders' },
