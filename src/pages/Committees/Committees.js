@@ -3,7 +3,6 @@ import AccountabilityChain from '../../components/AccountabilityChain/Accountabi
 import HeroSection from '../../components/HeroSection/HeroSection';
 import CTA from '../../components/CTA/CTA';
 import Newsletter from '../../components/Newsletter/Newsletter';
-import { projectCommittees } from '../../data/siteData';
 import './Committees.css';
 
 const Committees = () => {
@@ -142,66 +141,6 @@ const Committees = () => {
               </p>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ── Committee Groups ───────────── */}
-      <section className="cmte-groups">
-        <div className="container">
-          <div className="section-title">
-            <span className="section-kicker">Specialized Leadership</span>
-            <h2>24 Thematic Committees</h2>
-            <div className="underline"></div>
-            <p>
-              Chaired by subject-matter Convenors and expert members across Pakistan
-            </p>
-          </div>
-
-          {projectCommittees.map((group, gi) => (
-            <div key={gi} className="cmte-group">
-              <div className="cmte-group-header">
-                <div className="cmte-group-icon" style={{ background: group.color }}>
-                  <i className={group.icon}></i>
-                </div>
-                <h3>{group.category}</h3>
-                <span
-                  className="cmte-count"
-                  style={{
-                    borderColor: group.color,
-                    color: group.color,
-                    background: `${group.color}15`,
-                  }}
-                >
-                  {group.committees.length} Specialized Committees
-                </span>
-              </div>
-              <div className="cmte-list">
-                {group.committees.map((c) => (
-                  <div
-                    key={c.id}
-                    className="cmte-card"
-                    style={{ backgroundImage: `url(${c.bgImage})` }}
-                  >
-                    <div
-                      className="cmte-card__overlay"
-                      style={{
-                        background: `linear-gradient(180deg, rgba(15, 23, 42, 0.25) 0%, rgba(15, 23, 42, 0.65) 40%, ${group.color}EA 100%)`,
-                      }}
-                    ></div>
-                    <div className="cmte-card__content">
-                      <div className="cmte-card__top">
-                        <span className="cmte-number">#{String(c.id).padStart(2, '0')}</span>
-                        <div className="cmte-badge-icon">
-                          <i className={group.icon}></i>
-                        </div>
-                      </div>
-                      <h4 className="cmte-name">{c.name}</h4>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
         </div>
       </section>
 

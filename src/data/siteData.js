@@ -266,75 +266,6 @@ export const eligibilityCriteria = [
   "Willingness to serve the full term and attend mandatory Council sessions and reporting cycles",
 ];
 
-/* ──────────────────────────────────────────────
-   24 THEMATIC WELFARE PROJECT COMMITTEES
-   ────────────────────────────────────────────── */
-export const projectCommittees = [
-  {
-    category: "Faith, Education & Training",
-    icon: "fas fa-graduation-cap",
-    color: "#0284C7",
-    committees: [
-      { id: 1, name: "Quran Sunnah Agahi Committee", bgImage: "https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=800&q=80" },
-      { id: 2, name: "IT & Skills Experts Committee", bgImage: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" },
-      { id: 3, name: "Literacy Experts Committee", bgImage: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80" },
-      { id: 4, name: "Parents Empowerment Committee", bgImage: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80" },
-      { id: 5, name: "Teachers Empowerment Committee", bgImage: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80" },
-    ],
-  },
-  {
-    category: "Health & Public Welfare",
-    icon: "fas fa-heartbeat",
-    color: "#EC4899",
-    committees: [
-      { id: 6, name: "Health Awareness Experts Committee", bgImage: "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=80" },
-      { id: 7, name: "Doctors Empowerment Committee", bgImage: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80" },
-      { id: 8, name: "Clean Water Program Committee", bgImage: "https://images.unsplash.com/photo-1541252260730-0412e8e2108e?auto=format&fit=crop&w=800&q=80" },
-      { id: 9, name: "Ambulance & Blood Bank Committee", bgImage: "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80" },
-      { id: 10, name: "Dar-ul-Rehmat Program Committee", bgImage: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80" },
-    ],
-  },
-  {
-    category: "Environment, Sports & Culture",
-    icon: "fas fa-tree",
-    color: "#10B981",
-    committees: [
-      { id: 11, name: "Drug-Free Pakistan Committee", bgImage: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80" },
-      { id: 12, name: "Clean Green Pakistan Committee", bgImage: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80" },
-      { id: 13, name: "Sports Activities Committee", bgImage: "https://images.unsplash.com/photo-1517649763962-0c623266010b?auto=format&fit=crop&w=800&q=80" },
-      { id: 14, name: "Cultural Activities Committee", bgImage: "https://images.unsplash.com/photo-1469488865564-c2de10f69f96?auto=format&fit=crop&w=800&q=80" },
-    ],
-  },
-  {
-    category: "Economic & Livelihood Empowerment",
-    icon: "fas fa-briefcase",
-    color: "#F59E0B",
-    committees: [
-      { id: 15, name: "Kisan Dost / Agricultural Experts Committee", bgImage: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80" },
-      { id: 16, name: "SME Programs Committee", bgImage: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" },
-      { id: 17, name: "Traders Empowerment Committee", bgImage: "https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=800&q=80" },
-      { id: 18, name: "Industrialist Empowerment Committee", bgImage: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" },
-      { id: 19, name: "Youth Empowerment Committee", bgImage: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" },
-      { id: 20, name: "Women Empowerment Committee", bgImage: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" },
-    ],
-  },
-  {
-    category: "Legal, Rights & Public Services",
-    icon: "fas fa-balance-scale",
-    color: "#8B5CF6",
-    committees: [
-      { id: 21, name: "Nikah Falah Program Committee", bgImage: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" },
-      { id: 22, name: "Rules of Law Implementation Committee", bgImage: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80" },
-      { id: 23, name: "Lawyers Legal Support Committee", bgImage: "https://images.unsplash.com/photo-1453728013993-6d66e9c9123a?auto=format&fit=crop&w=800&q=80" },
-      { id: 24, name: "Public Basic Needs Relief Committee", bgImage: "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=800&q=80" },
-    ],
-  },
-];
-
-export const allCommitteesList = projectCommittees.flatMap((c) =>
-  c.committees.map((item) => ({ ...item, category: c.category, icon: c.icon }))
-);
-
 export const membershipTiers = [
   {
     id: 1,
@@ -392,11 +323,11 @@ export const membershipTiers = [
   },
   {
     id: 7,
-    tier: "Union Council",
+    tier: "Grassroots Level Council",
     role: "Member",
     fee: "PKR 2,000",
     currency: "PKR",
-    contribution: "Union Council-level community delivery",
+    contribution: "Grassroots-level community delivery",
     level: "national",
   },
 ];
@@ -404,14 +335,14 @@ export const membershipTiers = [
 export const accountabilityChain = [
   {
     step: 1,
-    title: "International Councils",
+    title: "World Councils",
     subtitle: "Strategy & Fundraising",
     logos: [worldParliamentLogo],
     icon: "fas fa-globe",
   },
   {
     step: 2,
-    title: "Local Councils",
+    title: "National Councils",
     subtitle: "Oversight & Coordination",
     logos: [divisionalLogo, districtLogo, tehsilLogo],
     icon: "fas fa-landmark",
@@ -444,8 +375,8 @@ export const governanceChain = [
 
 export const stats = [
   { id: "stat1", icon: "fas fa-users", target: 12000, label: "Lives Reached" },
+  { id: "stat3", icon: "fas fa-landmark", target: 9, label: "Council Tiers" },
   { id: "stat2", icon: "fas fa-project-diagram", target: 12, label: "Core Welfare Programs" },
-  { id: "stat3", icon: "fas fa-landmark", target: 7, label: "Council Tiers" },
   { id: "stat4", icon: "fas fa-tasks", target: 24, label: "Project Committees" },
 ];
 

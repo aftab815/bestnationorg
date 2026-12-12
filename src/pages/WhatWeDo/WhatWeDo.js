@@ -21,7 +21,7 @@ const WhatWeDo = () => {
       <section className="wwd-intro">
         <div className="container">
           <div className="section-title">
-            <h2>Core Focus Areas</h2>
+            <h2>BNWO Focus Areas</h2>
             <div className="underline"></div>
             <p>BNWO work is anchored in three pillars of community transformation</p>
           </div>
@@ -41,7 +41,7 @@ const WhatWeDo = () => {
       <section className="wwd-projects">
         <div className="container">
           <div className="section-title">
-            <h2>12 Core Welfare Programs</h2>
+            <h2>12 BNWO Welfare Programs</h2>
             <div className="underline"></div>
             <p>These programs are actively running and delivering measurable impact</p>
           </div>

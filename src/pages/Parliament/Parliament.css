@@ -464,6 +464,12 @@
   border-top: 1px solid var(--border-light);
 }
 
+.chain-flow {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+}
+
 .chain-flow-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -480,10 +486,12 @@
 }
 
 .chain-flow-item {
+  flex: 1 1 0;
+  min-width: 0;
   background: var(--bg-main);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);
-  padding: 32px 24px;
+  padding: 22px 18px;
   box-shadow: var(--shadow-sm);
   text-align: center;
   position: relative;
@@ -724,5 +732,21 @@
   .join-actions {
     flex-direction: column;
     width: 100%;
+  }
+}
+
+@media (max-width: 899px) {
+  .chain-flow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .chain-flow-item {
+    width: 100%;
+    flex: 0 0 auto;
+  }
+  .chain-flow-arrow {
+    padding: 8px 0;
+    transform: rotate(90deg);
   }
 }

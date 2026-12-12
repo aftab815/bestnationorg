@@ -240,139 +240,6 @@
   margin: 0;
 }
 
-/* ── 24 THEMATIC COMMITTEES GROUPS ────── */
-.cmte-groups {
-  padding: 92px 0;
-  background: #ffffff;
-}
-
-.cmte-group {
-  margin-bottom: 56px;
-}
-
-.cmte-group:last-child {
-  margin-bottom: 0;
-}
-
-.cmte-group-header {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 28px;
-  padding-bottom: 16px;
-  border-bottom: 2px solid var(--border-light);
-}
-
-.cmte-group-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-md);
-  display: grid;
-  place-items: center;
-  font-size: 1.25rem;
-  color: #ffffff;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
-}
-
-.cmte-group-header h3 {
-  font-size: 1.45rem;
-  color: var(--navy-950);
-  margin: 0;
-}
-
-.cmte-count {
-  margin-left: auto;
-  padding: 6px 16px;
-  border: 1px solid;
-  border-radius: var(--radius-full);
-  font-size: 0.76rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.cmte-list {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
-}
-
-.cmte-card {
-  position: relative;
-  height: 230px;
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  background-size: cover !important;
-  background-position: center !important;
-  background-repeat: no-repeat !important;
-  background-color: var(--navy-950);
-  box-shadow: 0 10px 28px rgba(6, 27, 22, 0.18);
-  transition: all var(--transition);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  display: flex;
-}
-
-.cmte-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-lg);
-}
-
-.cmte-card__overlay {
-  position: absolute;
-  inset: 0;
-  transition: opacity var(--transition);
-}
-
-.cmte-card:hover .cmte-card__overlay {
-  opacity: 0.95;
-}
-
-.cmte-card__content {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  padding: 22px 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.cmte-card__top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.cmte-number {
-  font-family: var(--font-heading);
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: rgba(255, 255, 255, 0.8);
-  letter-spacing: 0.05em;
-}
-
-.cmte-badge-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(6px);
-  display: grid;
-  place-items: center;
-  color: #ffffff;
-  font-size: 0.85rem;
-}
-
-.cmte-name {
-  color: #ffffff;
-  font-size: 1.12rem;
-  font-weight: 800;
-  line-height: 1.35;
-  margin: 0;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
-}
-
 /* ── FORMATION INFO ────────────────────── */
 .cmte-formation {
   padding: 92px 0;
@@ -496,9 +363,6 @@
 
 /* ── RESPONSIVE ────────────────────────── */
 @media (max-width: 1100px) {
-  .cmte-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
   .cmte-rules-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -522,20 +386,6 @@
   .cmte-formation,
   .cmte-reporting {
     padding: 50px 0;
-  }
-  .cmte-list {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-  .cmte-card {
-    height: 195px;
-    border-radius: var(--radius-lg);
-  }
-  .cmte-card__content {
-    padding: 16px 16px;
-  }
-  .cmte-name {
-    font-size: 1.02rem;
   }
   .cmte-rules-grid {
     grid-template-columns: 1fr;

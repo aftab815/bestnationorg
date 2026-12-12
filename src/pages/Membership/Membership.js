@@ -15,14 +15,15 @@ const Membership = () => {
       <HeroSection
         title="Membership & Fee Structure"
         accent="Structure"
-        backgroundImage="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1600&q=80"
+        backgroundImage="/images/membership-structure-hero.jpg"
+        imagePosition="center 20%"
       />
 
       {/* ── International Tiers ─────────── */}
       <section className="mem-section">
         <div className="container">
           <div className="section-title">
-            <h2>International Tiers</h2>
+            <h2>World Tiers</h2>
             <div className="underline"></div>
             <p>Strategic leadership, policy direction, and flagship fundraising</p>
           </div>
@@ -58,7 +59,7 @@ const Membership = () => {
       <section className="mem-section mem-section--alt">
         <div className="container">
           <div className="section-title">
-            <h2>National / Local Tiers</h2>
+            <h2>National Tiers</h2>
             <div className="underline"></div>
             <p>Execution oversight, project delivery, and grassroots community outreach</p>
           </div>
@@ -99,11 +100,11 @@ const Membership = () => {
           <div className="notes-grid">
             <div className="note-card">
               <i className="fas fa-info-circle"></i>
-              <p><strong>International-tier fees</strong> are strategic buy-in reflecting members' role in fundraising, partnerships, and governance.</p>
+              <p><strong>World level-tier fees</strong> are strategic buy-in reflecting members' role in fundraising, partnerships, and governance.</p>
             </div>
             <div className="note-card">
               <i className="fas fa-hand-holding-heart"></i>
-              <p><strong>Local-tier fees</strong> are kept modest since these members primarily contribute oversight time.</p>
+              <p><strong>National level-tier fees</strong> are kept modest since these members primarily contribute oversight time.</p>
             </div>
             <div className="note-card">
               <i className="fas fa-user-md"></i>

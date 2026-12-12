@@ -140,7 +140,7 @@ const Navbar = () => {
                       <div className="dropdown-icon dropdown-icon--blue"><i className="fas fa-landmark"></i></div>
                       <div>
                         <strong>9-Tier Council</strong>
-                        <small>World to local tiers</small>
+                        <small>World to National tiers</small>
                       </div>
                     </Link>
                   </li>
@@ -179,7 +179,7 @@ const Navbar = () => {
                     <Link to="/programs" className="dropdown-link">
                       <div className="dropdown-icon dropdown-icon--blue"><i className="fas fa-graduation-cap"></i></div>
                       <div>
-                        <strong>12 Core Programs</strong>
+                        <strong>12 BNWO Programs</strong>
                         <small>Education, Health &amp; Rights</small>
                       </div>
                     </Link>
@@ -253,7 +253,7 @@ const Navbar = () => {
                         <i className="fas fa-globe" aria-hidden="true"></i>
                       </div>
                       <span className="submenu-toggle__text">
-                        <strong>International Councils</strong>
+                        <strong>World Councils</strong>
                         <small>City, state &amp; world</small>
                       </span>
                       <i className="fas fa-chevron-right submenu-arrow" aria-hidden="true"></i>
@@ -378,7 +378,7 @@ const Navbar = () => {
                             <i className="fas fa-users" aria-hidden="true"></i>
                           </div>
                           <span className="submenu-toggle__text">
-                            <strong>Union Councils</strong>
+                            <strong>Grassroots Councils</strong>
                             <small>Women &amp; men councils</small>
                           </span>
                           <i className="fas fa-chevron-right submenu-arrow" aria-hidden="true"></i>
