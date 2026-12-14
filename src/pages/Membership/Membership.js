@@ -6,10 +6,28 @@ import Newsletter from '../../components/Newsletter/Newsletter';
 import { membershipTiers } from '../../data/siteData';
 import './Membership.css';
 
-const Membership = () => {
-  const intlTiers = membershipTiers.filter((t) => t.level === 'international');
-  const localTiers = membershipTiers.filter((t) => t.level === 'national');
+const tierSections = [
+  {
+    level: 'international',
+    title: 'World Tiers',
+    subtitle: 'Strategic leadership, policy direction, and flagship fundraising',
+    alt: false,
+  },
+  {
+    level: 'national',
+    title: 'National Tiers',
+    subtitle: 'Execution oversight, project delivery, and grassroots community outreach',
+    alt: true,
+  },
+  {
+    level: 'grassroots',
+    title: 'Grassroots Tiers',
+    subtitle: 'Community participation, local needs identification and volunteer mobilisation',
+    alt: false,
+  },
+];
 
+const Membership = () => {
   return (
     <div className="membership-page">
       <HeroSection
@@ -19,76 +37,51 @@ const Membership = () => {
         imagePosition="center 20%"
       />
 
-      {/* ── International Tiers ─────────── */}
-      <section className="mem-section">
-        <div className="container">
-          <div className="section-title">
-            <h2>World Tiers</h2>
-            <div className="underline"></div>
-            <p>Strategic leadership, policy direction, and flagship fundraising</p>
-          </div>
-          <div className="mem-grid mem-grid--intl">
-            {intlTiers.map((tier) => (
-              <div key={tier.id} className={`mem-card ${tier.featured ? 'mem-card--featured' : ''}`}>
-                {tier.featured && <div className="mem-featured-badge">Most Impactful</div>}
-                <div className="mem-card-header">
-                  <h3>{tier.tier}</h3>
-                  <span className="mem-role">{tier.role}</span>
-                </div>
-                <div className="mem-price">
-                  <span className="mem-price-amount">{tier.fee}</span>
-                  <span className="mem-price-period">Registration Fee</span>
-                </div>
-                <p className="mem-contribution">{tier.contribution}</p>
-                <ActionButton
-                  to="/join"
-                  variant={tier.featured ? 'primary' : 'ghost'}
-                  size="md"
-                  fullWidth
-                  icon="fas fa-arrow-right"
-                >
-                  Apply Now
-                </ActionButton>
+      {tierSections.map((section) => {
+        const tiers = membershipTiers.filter((tier) => tier.level === section.level);
+        return (
+          <section
+            key={section.level}
+            className={`mem-section${section.alt ? ' mem-section--alt' : ''}`}
+          >
+            <div className="container">
+              <div className="section-title">
+                <h2>{section.title}</h2>
+                <div className="underline"></div>
+                <p>{section.subtitle}</p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Local Tiers ────────────────── */}
-      <section className="mem-section mem-section--alt">
-        <div className="container">
-          <div className="section-title">
-            <h2>National Tiers</h2>
-            <div className="underline"></div>
-            <p>Execution oversight, project delivery, and grassroots community outreach</p>
-          </div>
-          <div className="mem-grid mem-grid--local">
-            {localTiers.map((tier) => (
-              <div key={tier.id} className="mem-card mem-card--local">
-                <div className="mem-card-header">
-                  <h3>{tier.tier}</h3>
-                  <span className="mem-role">{tier.role}</span>
-                </div>
-                <div className="mem-price">
-                  <span className="mem-price-amount">{tier.fee}</span>
-                  <span className="mem-price-period">Registration Fee</span>
-                </div>
-                <p className="mem-contribution">{tier.contribution}</p>
-                <ActionButton
-                  to="/join"
-                  variant="ghost"
-                  size="md"
-                  fullWidth
-                  icon="fas fa-arrow-right"
-                >
-                  Apply Now
-                </ActionButton>
+              <div className="mem-grid mem-grid--intl">
+                {tiers.map((tier) => (
+                  <div
+                    key={tier.id}
+                    className={`mem-card${tier.featured ? ' mem-card--featured' : ''}`}
+                  >
+                    {tier.featured && <div className="mem-featured-badge">Most Impactful</div>}
+                    <div className="mem-card-header">
+                      <h3>{tier.tier}</h3>
+                      <span className="mem-role">{tier.role}</span>
+                    </div>
+                    <div className="mem-price">
+                      <span className="mem-price-amount">{tier.fee}</span>
+                      <span className="mem-price-period">Registration Fee</span>
+                    </div>
+                    <p className="mem-contribution">{tier.contribution}</p>
+                    <ActionButton
+                      to="/join"
+                      variant={tier.featured ? 'primary' : 'ghost'}
+                      size="md"
+                      fullWidth
+                      icon="fas fa-arrow-right"
+                    >
+                      Apply Now
+                    </ActionButton>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+            </div>
+          </section>
+        );
+      })}
 
       {/* ── Notes ──────────────────────── */}
       <section className="mem-notes">
