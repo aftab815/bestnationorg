@@ -104,7 +104,7 @@ const Contact = () => {
               <div className="leadership-lead-box">
                 <p className="leadership-lead-para">
                   <strong>Best Nation Welfare Organization (BNWO)</strong> is led by a national Chairman
-                  supported by a network of international, divisional, district, tehsil, and union council
+                  supported by a network of international, divisional, district, tehsil, and Grassroots Council
                   leadership across all Council tiers. The Chairman’s office holds overall responsibility
                   for strategic direction, partnerships, and organizational integrity, while committee and
                   council leadership at each level is responsible for local program design, delivery, and
@@ -128,7 +128,7 @@ const Contact = () => {
                 <div className="leadership-pill-item">
                   <i className="fas fa-sitemap"></i>
                   <div>
-                    <strong>7-Tier Council Leadership</strong>
+                    <strong>9-Tier Council Leadership</strong>
                     <span>Decentralized Oversight &amp; Audit</span>
                   </div>
                 </div>
@@ -377,7 +377,7 @@ const Contact = () => {
           <div className="faq-grid">
             <FaqItem
               question="How can I become a BNWO Council member?"
-              answer="You can apply for membership through our Council Membership form (available on the Membership page) or contact us directly. Membership fees vary depending on the tier (World, Divisional, District, Tehsil, or UC Council)."
+              answer="You can apply for membership through our Council Membership form (available on the Membership page) or contact us directly. Membership fees vary depending on the tier (World, Divisional, District, Tehsil, or Grassroots Council)."
             />
             <FaqItem
               question="Are there membership contribution fees?"
@@ -393,7 +393,7 @@ const Contact = () => {
             />
             <FaqItem
               question="How is BNWO structured for accountability?"
-              answer="BNWO operates through a 7-tier Council structure from World Council down to Union Council, supported by 24 thematic project committees delivering 12 core welfare programs under strict audit oversight."
+              answer="BNWO operates through a 9-tier Council structure across World, National and Grassroots levels, supported by 24 thematic project committees delivering 12 core welfare programs under strict audit oversight."
             />
           </div>
         </div>

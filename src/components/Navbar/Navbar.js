@@ -318,7 +318,7 @@ const Navbar = () => {
                       </div>
                       <span className="submenu-toggle__text">
                         <strong>National Councils</strong>
-                        <small>Division, tehsil &amp; union</small>
+                        <small>Division, tehsil &amp; grassroots</small>
                       </span>
                       <i className="fas fa-chevron-right submenu-arrow" aria-hidden="true"></i>
                     </button>
@@ -554,7 +554,7 @@ const Navbar = () => {
                   <li>
                     <Link to="/parliament" onClick={closeMobileMenu} className={isActive('/parliament') ? 'active' : ''}>
                       <img src={siteLogo} alt="Council" className="mobile-sub-logo-thumb" />
-                      <span>7-Tier Council</span>
+                      <span>9-Tier Council</span>
                     </Link>
                   </li>
                   <li>
@@ -663,7 +663,7 @@ const Navbar = () => {
                     >
                       <span className="mobile-submenu-toggle__label">
                         <img src={siteLogo} alt="" className="mobile-sub-logo-thumb" />
-                        <span>International Councils</span>
+                        <span>World Councils</span>
                       </span>
                       <i className={`fas fa-chevron-${openSubmenus.intl ? 'up' : 'down'}`} aria-hidden="true"></i>
                     </div>
@@ -737,7 +737,7 @@ const Navbar = () => {
                           >
                             <span className="mobile-submenu-toggle__label">
                               <img src={siteLogo} alt="" className="mobile-sub-logo-thumb" />
-                              <span>Union Councils</span>
+                              <span>Grassroots Councils</span>
                             </span>
                             <i className={`fas fa-chevron-${openSubmenus.union ? 'up' : 'down'}`} aria-hidden="true"></i>
                           </div>

@@ -142,7 +142,7 @@ const Home = () => {
               <p className="parliament-tagline">Grassroots Leadership & Accountability</p>
               <p className="parliament-description">
                 BNWO operates through a 9-tiered leadership structure — the "Best Nation Councils" — ensuring
-                transparent governance from International levels down to local Union Councils, aligned with 24 project committees.
+                transparent governance from International levels down to local Grassroots Councils, aligned with 24 project committees.
               </p>
               <div className="parliament-chain">
                 {accountabilityChain.map((item) => (

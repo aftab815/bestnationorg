@@ -76,7 +76,7 @@ const governanceLevels = [
     ],
     paragraph: (
       <>
-        Formed inside neighbourhoods, villages and union councils to bring young people, women and men into organised,
+        Formed inside neighbourhoods, villages and local communities to bring young people, women and men into organised,
         accountable service. These councils identify local needs, mobilise volunteers and carry BNWO&rsquo;s programs
         and Project Committee work to the doorstep of the communities that need it most.
       </>

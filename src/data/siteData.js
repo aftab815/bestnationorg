@@ -139,7 +139,7 @@ export const visionStatement =
   "To build a compassionate, inclusive Pakistan where every individual—regardless of background or circumstance—has equal access to the best education, healthcare, dignity, and opportunity, creating generational change through empowered families and resilient grassroots communities.";
 
 export const missionStatement =
-  "BNWO exists to translate individual compassion into collective national uplift — organizing volunteers, professionals, and community leaders into a structured network that identifies local needs, delivers targeted welfare programs, and builds accountable governance down to the Union Council level.";
+  "BNWO exists to translate individual compassion into collective national uplift — organizing volunteers, professionals, and community leaders into a structured network that identifies local needs, delivers targeted welfare programs, and builds accountable governance down to the Grassroots level.";
 
 export const aboutOrganization =
   "Best Nation Welfare Organisation (BNWO) Pakistan is a registered Non-Profit Organisation dedicated to human welfare, social development, and grassroots community empowerment. Established in 2020 in Lahore, BNWO operates across Pakistan through structured governance and volunteer networks.";

@@ -70,7 +70,7 @@ const Programs = () => {
                 <i className="fas fa-search-location"></i>
               </div>
               <h3>1. Field Needs Survey</h3>
-              <p>Union Councils conduct on-ground surveys to identify genuine beneficiaries and priorities.</p>
+              <p>Grassroots Councils conduct on-ground surveys to identify genuine beneficiaries and priorities.</p>
             </div>
             <div className="framework-card">
               <div className="framework-icon">

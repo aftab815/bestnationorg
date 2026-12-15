@@ -104,7 +104,7 @@ const Committees = () => {
                 <div className="chain-step-icon"><i className="fas fa-landmark"></i></div>
                 <h4>Regional &amp; Local Councils</h4>
                 <span className="chain-step-role">Governance &amp; Oversight</span>
-                <p>Divisional, District, Tehsil &amp; Union Councils monitoring progress.</p>
+                <p>Divisional, District, Tehsil &amp; Grassroots Councils monitoring progress.</p>
               </div>
 
               <div className="chain-arrow-divider">
@@ -173,7 +173,7 @@ const Committees = () => {
                   <div className="formation-icon"><i className="fas fa-landmark"></i></div>
                 </div>
                 <h3>Chartered Under Council</h3>
-                <p>Reports directly to the local Divisional, District, Tehsil, or Union Council.</p>
+                <p>Reports directly to the local Divisional, District, Tehsil, or Grassroots Council.</p>
               </div>
               <div className="formation-card">
                 <div className="formation-card-bar"></div>

@@ -75,8 +75,8 @@ const CouncilsOverview = () => {
               />
               <CouncilListCard
                 to="/councils/national/union"
-                title="Union Councils"
-                subtitle="Women and men councils at union level"
+                title="Grassroots Councils"
+                subtitle="Women and men councils at grassroots level"
                 badge="Coming soon"
               />
             </div>
@@ -85,19 +85,19 @@ const CouncilsOverview = () => {
               <CouncilListCard
                 to="/councils/national/union/youth"
                 title="Youth Councils"
-                subtitle="Union-level youth council activity"
+                subtitle="Grassroots-level youth council activity"
                 badge="Coming soon"
               />
               <CouncilListCard
                 to="/councils/national/union/women"
                 title="Women Councils"
-                subtitle="Union-level women council activity"
+                subtitle="Grassroots-level women council activity"
                 badge="Coming soon"
               />
               <CouncilListCard
                 to="/councils/national/union/men"
                 title="Men's Councils"
-                subtitle="Union-level men council activity"
+                subtitle="Grassroots-level men council activity"
                 badge="Coming soon"
               />
             </div>

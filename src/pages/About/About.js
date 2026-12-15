@@ -101,7 +101,7 @@ const About = () => {
                 <p className="exec-sub-para">
                   The organization operates through a nationwide governance structure of selected and
                   appointed leadership bodies (&ldquo;Councils&rdquo;) at the International, divisional,
-                  district, tehsil, and union council levels, supported by twelve core welfare programs
+                  district, tehsil, and Grassroots levels, supported by twelve core welfare programs
                   and a network of twenty-four thematic welfare project committees. This concept note
                   presents BNWO&rsquo;s vision, mission, governance architecture, and program portfolio
                   in a consolidated, professional format for use with partners, donors, and government

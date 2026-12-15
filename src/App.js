@@ -156,9 +156,9 @@ function App() {
               path="/councils/national/union"
               element={
                 <CouncilComingSoon
-                  title="Union Councils"
+                  title="Grassroots Councils"
                   kicker="National Councils"
-                  subtitle="Union-level councils with women and men council activity."
+                  subtitle="Grassroots-level councils with women and men council activity."
                 />
               }
             />
@@ -167,8 +167,8 @@ function App() {
               element={
                 <CouncilComingSoon
                   title="Youth Councils"
-                  kicker="Union Councils"
-                  subtitle="Union-level youth councils supporting young people's participation and local service."
+                  kicker="Grassroots Councils"
+                  subtitle="Grassroots-level youth councils supporting young people's participation and local service."
                 />
               }
             />
@@ -177,8 +177,8 @@ function App() {
               element={
                 <CouncilComingSoon
                   title="Women Councils"
-                  kicker="Union Councils"
-                  subtitle="Union-level women councils supporting community participation."
+                  kicker="Grassroots Councils"
+                  subtitle="Grassroots-level women councils supporting community participation."
                 />
               }
             />
@@ -187,8 +187,8 @@ function App() {
               element={
                 <CouncilComingSoon
                   title="Men Councils"
-                  kicker="Union Councils"
-                  subtitle="Union-level men councils supporting community participation."
+                  kicker="Grassroots Councils"
+                  subtitle="Grassroots-level men councils supporting community participation."
                 />
               }
             />
