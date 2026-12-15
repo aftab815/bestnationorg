@@ -59,43 +59,62 @@ const CopyButton = ({ value, label }) => {
   );
 };
 
-const PaymentAccountCard = ({ account }) => (
-  <article className="payment-account-card">
-    <header className="payment-account-card__header">
-      <h3>{account.bankName}</h3>
-      <span className="payment-account-card__label">{account.label}</span>
-    </header>
+const PaymentAccountCard = ({ account }) => {
+  const qrImage = account.qrImage || account.qr;
+  const qrAlt = account.qrAlt || `${account.bankName} QR code`;
 
-    <div className="payment-account-card__body">
-      <div className="payment-account-card__qr">
-        <img src={account.qrImage} alt={account.qrAlt} />
-      </div>
+  return (
+    <article className="payment-account-card">
+      <header className="payment-account-card__header">
+        <h3>{account.bankName}</h3>
+        <span className="payment-account-card__label">{account.label}</span>
+        {account.subtitle && (
+          <p className="payment-account-card__subtitle">{account.subtitle}</p>
+        )}
+      </header>
 
-      <div className="payment-account-card__details">
-        {account.details.map((block) => (
-          <div key={block.heading} className="payment-detail-block">
-            <h4 className="payment-detail-heading">
-              <i className={block.icon} aria-hidden="true"></i>
-              <span>{block.heading}</span>
-            </h4>
-            {block.caption && <p className="payment-detail-caption">{block.caption}</p>}
-            <dl className="payment-detail-rows">
-              {block.rows.map((row) => (
-                <div key={row.label} className="payment-detail-row">
-                  <dt className="payment-detail-label">{row.label}</dt>
-                  <dd className="payment-detail-value">
-                    <span>{row.value}</span>
-                    {row.copyable && <CopyButton value={row.value} label={row.label} />}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        ))}
+      <div className="payment-account-card__body">
+        <div className="payment-account-card__qr">
+          {qrImage ? (
+            <img src={qrImage} alt={qrAlt} />
+          ) : (
+            <div className="payment-qr-placeholder">
+              <i className="fas fa-qrcode" aria-hidden="true"></i>
+              <span>QR code coming soon</span>
+            </div>
+          )}
+        </div>
+
+        <div className="payment-account-card__details">
+          {account.details && account.details.map((block) => (
+            <div key={block.heading} className="payment-detail-block">
+              <h4 className="payment-detail-heading">
+                <i className={block.icon} aria-hidden="true"></i>
+                <span>{block.heading}</span>
+              </h4>
+              {block.caption && <p className="payment-detail-caption">{block.caption}</p>}
+              {block.rows && (
+                <dl className="payment-detail-rows">
+                  {block.rows.map((row) => (
+                    <div key={row.label} className="payment-detail-row">
+                      <dt className="payment-detail-label">{row.label}</dt>
+                      <dd className="payment-detail-value">
+                        <span>{row.value}</span>
+                        {row.copyable && (
+                          <CopyButton value={row.copyValue || row.value} label={row.label} />
+                        )}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
-  </article>
-);
+    </article>
+  );
+};
 
 const Partners = () => {
   return (

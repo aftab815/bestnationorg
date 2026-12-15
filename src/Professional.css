@@ -463,6 +463,20 @@ p { color: var(--slate-600); line-height: 1.75; }.container { max-width: 1240px 
   .home-hero__shade {
     background: var(--hero-shade-left-mobile);
   }
+
+  .home-hero__img {
+    object-position: 55% center;
+  }
+
+  .about-page .hero-section { --hero-mobile-aspect: 1157 / 437; }
+  .contact-page .hero-section { --hero-mobile-aspect: 1648 / 640; }
+  .events-page .hero-section { --hero-mobile-aspect: 1809 / 576; }
+  .programs-page .hero-section { --hero-mobile-aspect: 2145 / 733; }
+  .committees-page .hero-section { --hero-mobile-aspect: 1809 / 576; }
+  .membership-page .hero-section { --hero-mobile-aspect: 1077 / 645; }
+  .parliament-page .hero-section { --hero-mobile-aspect: 1584 / 672; }
+  .whatwedo-page .hero-section { --hero-mobile-aspect: 1493 / 640; }
+  .council-page .hero-section { --hero-mobile-aspect: 1584 / 672; }
 }
 
 @media (max-width: 480px) {

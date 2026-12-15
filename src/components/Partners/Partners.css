@@ -25,12 +25,10 @@
 }
 
 .payment-accounts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: 28px;
-  justify-content: center;
-  justify-items: center;
-  align-items: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
   max-width: 1240px;
   margin: 0 auto;
 }
@@ -79,6 +77,16 @@
   white-space: nowrap;
 }
 
+.payment-account-card__subtitle {
+  flex-basis: 100%;
+  margin: 2px 0 0;
+  text-align: center;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--slate-500);
+}
+
 .payment-account-card__body {
   display: grid;
   grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
@@ -105,6 +113,34 @@
   max-width: 100%;
   object-fit: contain;
   border-radius: var(--radius-md);
+}
+
+.payment-qr-placeholder {
+  width: 100%;
+  aspect-ratio: 1350 / 1487;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px;
+  text-align: center;
+  background: var(--bg-main);
+  border: 1.5px dashed var(--border-medium);
+  border-radius: var(--radius-md);
+  color: var(--slate-500);
+}
+
+.payment-qr-placeholder i {
+  font-size: 3rem;
+  color: var(--primary);
+  opacity: 0.75;
+}
+
+.payment-qr-placeholder span {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--slate-600);
 }
 
 .payment-account-card__details {
@@ -231,7 +267,7 @@
   white-space: nowrap;
 }
 
-/* Stack inside a card when it becomes narrow (e.g. multiple accounts per row). */
+/* Stack inside a card when it becomes narrow. */
 @container (max-width: 760px) {
   .payment-account-card__body {
     grid-template-columns: 1fr;

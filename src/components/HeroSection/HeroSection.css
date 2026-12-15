@@ -98,9 +98,9 @@
   .hero-section {
     --nav-h: 77px;
     height: auto;
-    min-height: calc(75vh - var(--topbar-h) - var(--nav-h));
-    min-height: calc(75svh - var(--topbar-h) - var(--nav-h));
+    min-height: 0;
     max-height: none;
+    aspect-ratio: var(--hero-mobile-aspect, 16 / 9);
   }
 
   .hero-section__overlay {

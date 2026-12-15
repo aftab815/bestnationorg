@@ -29,4 +29,23 @@ export const paymentAccounts = [
       },
     ],
   },
+  {
+    id: 'u-bank',
+    bankName: 'U Bank',
+    label: 'Official donation account',
+    subtitle: 'U Microfinance Bank Limited',
+    qr: null,
+    details: [
+      {
+        heading: 'National',
+        icon: 'fas fa-map-marker-alt',
+        caption: 'Pakistan - this account accepts payments within Pakistan only',
+        rows: [
+          { label: 'Account Title', value: 'Best Nation Welfare Organization' },
+          { label: 'Account #', value: '1094 0002968 0086', copyable: true, copyValue: '109400029680086' },
+          { label: 'IBAN', value: 'PK53UMBL 01094 0002968 0086', copyable: true, copyValue: 'PK53UMBL0109400029680086' },
+        ],
+      },
+    ],
+  },
 ];
