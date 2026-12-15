@@ -1,10 +1,9 @@
-/* ── PARTNERS LOGO MARQUEE (RIGHT TO LEFT) ── */
+/* ── DONATE / OFFICIAL PAYMENT ACCOUNTS ── */
 .partners-ticker-section {
   padding: 80px 0 90px;
   background: #ffffff;
   border-top: 1px solid var(--border-light);
   border-bottom: 1px solid var(--border-light);
-  overflow: hidden;
 }
 
 .partners-header {
@@ -25,238 +24,247 @@
   margin-top: 12px;
 }
 
-.partners-marquee-wrapper {
-  position: relative;
+.payment-accounts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 28px;
+  justify-content: center;
+  justify-items: center;
+  align-items: stretch;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.payment-account-card {
   width: 100%;
-  overflow: hidden;
-  padding: 10px 0;
-  display: flex;
-  align-items: center;
-}
-
-/* Gradient edge fades */
-.partners-marquee-wrapper::before,
-.partners-marquee-wrapper::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 80px;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.partners-marquee-wrapper::before {
-  left: 0;
-  background: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
-}
-
-.partners-marquee-wrapper::after {
-  right: 0;
-  background: linear-gradient(270deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
-}
-
-.partners-marquee-track {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  white-space: nowrap;
-  animation: partnerMarquee 36s linear infinite;
-  will-change: transform;
-}
-
-.partners-marquee-track:hover {
-  animation-play-state: paused;
-}
-
-@keyframes partnerMarquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.partner-marquee-card {
-  flex: 0 0 auto;
-  width: 260px;
-  background: var(--bg-main);
+  max-width: 920px;
+  background: #ffffff;
   border: 1.5px solid var(--border-light);
   border-radius: var(--radius-xl);
-  padding: 22px 20px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  text-decoration: none;
   box-shadow: var(--shadow-sm);
-  transition: all var(--transition-fast);
-  position: relative;
+  padding: 32px 32px 36px;
+  container-type: inline-size;
 }
 
-.partner-marquee-card:hover {
-  background: #ffffff;
-  border-color: var(--primary-border);
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
+.payment-account-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  margin-bottom: 26px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-light);
 }
 
-.partner-logo-box {
-  width: 68px;
-  height: 52px;
-  border-radius: var(--radius-md);
+.payment-account-card__header h3 {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  color: var(--navy-950);
+  margin: 0;
+}
+
+.payment-account-card__label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: var(--primary-surface);
+  border: 1px solid var(--primary-border);
+  border-radius: var(--radius-full);
+  padding: 4px 12px;
+  white-space: nowrap;
+}
+
+.payment-account-card__body {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.payment-account-card__qr {
+  width: 100%;
+  max-width: 340px;
+  justify-self: center;
   background: #ffffff;
   border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 14px;
   display: grid;
   place-items: center;
-  padding: 4px;
-  flex-shrink: 0;
-  overflow: hidden;
 }
 
-.partner-logo-img {
+.payment-account-card__qr img {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  max-width: 100%;
   object-fit: contain;
+  border-radius: var(--radius-md);
 }
 
-.partner-text-info {
+.payment-account-card__details {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  gap: 24px;
+  min-width: 0;
 }
 
-.partner-text-info h4 {
-  font-size: 0.92rem;
+.payment-detail-block {
+  min-width: 0;
+}
+
+.payment-detail-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
   font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--navy-950);
-  margin: 0 0 2px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow: hidden;
+  margin: 0 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--accent);
 }
 
-.partner-text-info span {
-  font-size: 0.72rem;
-  color: var(--slate-500);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow: hidden;
-}
-
-.partner-hover-arrow {
-  margin-left: auto;
+.payment-detail-heading i {
   color: var(--accent);
-  font-size: 0.82rem;
-  opacity: 0;
-  transform: translateX(-4px);
-  transition: all var(--transition-fast);
+  font-size: 0.88rem;
 }
 
-.partner-marquee-card:hover .partner-hover-arrow {
-  opacity: 1;
-  transform: translateX(0);
+.payment-detail-caption {
+  margin: 0 0 12px;
+  font-size: 0.84rem;
+  color: var(--slate-500);
+  line-height: 1.5;
 }
 
-/* ── CUSTOM BRAND BADGES ───────────────── */
-.custom-brand-badge {
+.payment-detail-rows {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.payment-detail-row {
+  display: grid;
+  grid-template-columns: minmax(96px, 0.34fr) minmax(0, 1fr);
+  gap: 3px 16px;
+  align-items: baseline;
+}
+
+.payment-detail-label {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate-500);
+}
+
+.payment-detail-value {
+  margin: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 4px;
-  width: 100%;
-  height: 100%;
-  font-family: var(--font-heading);
-  font-size: 0.78rem;
+  gap: 8px;
+  min-width: 0;
+  font-size: 0.94rem;
   font-weight: 800;
+  color: var(--navy-950);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
-.brand--jazzcash {
-  color: #dc2626;
+.payment-detail-value > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
-.brand--jazzcash .brand-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #dc2626;
+.payment-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-light);
+  background: var(--bg-main);
+  color: var(--slate-500);
+  border-radius: var(--radius-sm);
+  padding: 4px 7px;
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
 }
 
-.brand--jazzcash .brand-accent {
-  color: #eab308;
+.payment-copy-btn:hover,
+.payment-copy-btn:focus-visible {
+  color: var(--primary);
+  border-color: var(--primary-border);
+  background: var(--primary-surface);
 }
 
-.brand--easypaisa {
-  color: #059669;
+.payment-copy-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
-.brand--easypaisa i {
-  font-size: 0.85rem;
-  color: #059669;
+.payment-copy-btn i {
+  font-size: 0.72rem;
 }
 
-.brand--easypaisa .brand-accent {
-  color: #10b981;
+.payment-copy-btn.is-copied {
+  color: var(--primary);
+  border-color: var(--primary-border);
+  background: var(--primary-surface);
 }
 
-.brand--nayapay {
-  color: #ea580c;
+.payment-copy-status {
+  color: var(--primary);
+  white-space: nowrap;
 }
 
-.brand--nayapay i {
-  font-size: 0.85rem;
+/* Stack inside a card when it becomes narrow (e.g. multiple accounts per row). */
+@container (max-width: 760px) {
+  .payment-account-card__body {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .payment-account-card__qr {
+    max-width: 320px;
+  }
 }
 
-.brand--nayapay .brand-accent {
-  color: #f97316;
-}
-
-.brand--raast {
-  color: #0e6e5a;
-}
-
-.brand--raast i {
-  color: #10b981;
-  font-size: 0.85rem;
-}
-
-.brand--raast span {
-  font-size: 0.6rem;
-  background: #0e6e5a;
-  color: #ffffff;
-  padding: 1px 4px;
-  border-radius: 2px;
-  margin-left: 2px;
-}
-
-.brand--cards {
-  font-size: 1.2rem;
-  color: #1e3a8a;
-  gap: 6px;
-}
-
-.brand--cards .fa-cc-mastercard {
-  color: #ea580c;
-}
-
-@media (max-width: 768px) {
+@media (max-width: 899px) {
   .partners-ticker-section {
     padding: 60px 0;
   }
-  .partner-marquee-card {
-    width: 220px;
-    padding: 16px 14px;
+
+  .payment-account-card {
+    padding: 22px 18px 26px;
   }
-  .partner-logo-box {
-    width: 54px;
-    height: 44px;
+
+  .payment-account-card__body {
+    grid-template-columns: 1fr;
+    gap: 26px;
   }
-  .partner-text-info h4 {
-    font-size: 0.84rem;
+
+  .payment-account-card__qr {
+    max-width: 320px;
   }
-  .partners-marquee-track {
-    animation-duration: 28s;
+}
+
+@media (max-width: 480px) {
+  .payment-detail-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
   }
 }

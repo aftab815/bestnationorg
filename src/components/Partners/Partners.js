@@ -1,122 +1,101 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import payproLogo from '../../assets/paypro.jpg';
-import faysalBankLogo from '../../assets/faysal bank.png';
-import uBankLogo from '../../assets/u bank.jpg';
+import React, { useEffect, useRef, useState } from 'react';
+import { paymentAccounts } from '../../data/paymentAccounts';
 import './Partners.css';
 
-const paymentChannels = [
-  {
-    id: 1,
-    name: 'PayPro Gateway',
-    type: 'Instant Digital Payment',
-    image: payproLogo,
-    badgeColor: '#0052cc',
-  },
-  {
-    id: 2,
-    name: 'Faysal Bank',
-    type: 'Corporate Account',
-    image: faysalBankLogo,
-    badgeColor: '#1d4ed8',
-  },
-  {
-    id: 3,
-    name: 'U Bank',
-    type: 'Corporate Account',
-    image: uBankLogo,
-    badgeColor: '#b45309',
-  },
-  {
-    id: 4,
-    name: 'JazzCash',
-    type: 'Mobile Wallet & QR',
-    icon: 'fas fa-mobile-alt',
-    customLogo: 'jazzcash',
-    badgeColor: '#dc2626',
-  },
-  {
-    id: 5,
-    name: 'EasyPaisa',
-    type: 'Mobile Wallet & 1-Link',
-    icon: 'fas fa-wallet',
-    customLogo: 'easypaisa',
-    badgeColor: '#059669',
-  },
-  {
-    id: 6,
-    name: 'NayaPay',
-    type: 'Digital App Transfer',
-    icon: 'fas fa-paper-plane',
-    customLogo: 'nayapay',
-    badgeColor: '#ea580c',
-  },
-  {
-    id: 7,
-    name: 'Raast Instant',
-    type: 'State Bank of Pakistan',
-    icon: 'fas fa-bolt',
-    customLogo: 'raast',
-    badgeColor: '#0e6e5a',
-  },
-  {
-    id: 8,
-    name: 'Visa / Mastercard',
-    type: 'Debit & Credit Cards',
-    icon: 'fas fa-credit-card',
-    customLogo: 'cards',
-    badgeColor: '#4338ca',
-  },
-];
+const CopyButton = ({ value, label }) => {
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef(null);
 
-const renderPartnerLogo = (partner) => {
-  if (partner.image) {
-    return <img src={partner.image} alt={partner.name} className="partner-logo-img" />;
-  }
+  useEffect(() => () => clearTimeout(timerRef.current), []);
 
-  if (partner.customLogo === 'jazzcash') {
-    return (
-      <div className="custom-brand-badge brand--jazzcash">
-        <span className="brand-dot"></span>
-        <strong>Jazz<span className="brand-accent">Cash</span></strong>
-      </div>
-    );
-  }
+  const handleCopy = async () => {
+    let success = false;
 
-  if (partner.customLogo === 'easypaisa') {
-    return (
-      <div className="custom-brand-badge brand--easypaisa">
-        <i className="fas fa-arrow-circle-right"></i>
-        <strong>easy<span className="brand-accent">paisa</span></strong>
-      </div>
-    );
-  }
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(value);
+        success = true;
+      } catch (error) {
+        success = false;
+      }
+    }
 
-  if (partner.customLogo === 'nayapay') {
-    return (
-      <div className="custom-brand-badge brand--nayapay">
-        <i className="fas fa-compass"></i>
-        <strong>Naya<span className="brand-accent">Pay</span></strong>
-      </div>
-    );
-  }
+    if (!success) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = value;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        success = document.execCommand('copy');
+        document.body.removeChild(textarea);
+      } catch (error) {
+        success = false;
+      }
+    }
 
-  if (partner.customLogo === 'raast') {
-    return (
-      <div className="custom-brand-badge brand--raast">
-        <i className="fas fa-bolt"></i>
-        <strong>RAAST <span>SBP</span></strong>
-      </div>
-    );
-  }
+    if (success) {
+      setCopied(true);
+      clearTimeout(timerRef.current);
+      timerRef.current = setTimeout(() => setCopied(false), 1600);
+    } else {
+      setCopied(false);
+    }
+  };
 
   return (
-    <div className="custom-brand-badge brand--cards">
-      <i className="fab fa-cc-visa"></i>
-      <i className="fab fa-cc-mastercard"></i>
-    </div>
+    <button
+      type="button"
+      className={`payment-copy-btn${copied ? ' is-copied' : ''}`}
+      onClick={handleCopy}
+      aria-label={`Copy ${label}`}
+      title={`Copy ${label}`}
+    >
+      <i className={`fas ${copied ? 'fa-check' : 'fa-copy'}`} aria-hidden="true"></i>
+      <span className="payment-copy-status" aria-live="polite">{copied ? 'Copied' : ''}</span>
+    </button>
   );
 };
+
+const PaymentAccountCard = ({ account }) => (
+  <article className="payment-account-card">
+    <header className="payment-account-card__header">
+      <h3>{account.bankName}</h3>
+      <span className="payment-account-card__label">{account.label}</span>
+    </header>
+
+    <div className="payment-account-card__body">
+      <div className="payment-account-card__qr">
+        <img src={account.qrImage} alt={account.qrAlt} />
+      </div>
+
+      <div className="payment-account-card__details">
+        {account.details.map((block) => (
+          <div key={block.heading} className="payment-detail-block">
+            <h4 className="payment-detail-heading">
+              <i className={block.icon} aria-hidden="true"></i>
+              <span>{block.heading}</span>
+            </h4>
+            {block.caption && <p className="payment-detail-caption">{block.caption}</p>}
+            <dl className="payment-detail-rows">
+              {block.rows.map((row) => (
+                <div key={row.label} className="payment-detail-row">
+                  <dt className="payment-detail-label">{row.label}</dt>
+                  <dd className="payment-detail-value">
+                    <span>{row.value}</span>
+                    {row.copyable && <CopyButton value={row.value} label={row.label} />}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+    </div>
+  </article>
+);
 
 const Partners = () => {
   return (
@@ -128,24 +107,10 @@ const Partners = () => {
           <div className="underline"></div>
           <p>Support our 12 welfare programs instantly via verified digital channels, bank transfers &amp; mobile wallets</p>
         </div>
-      </div>
 
-      <div className="partners-marquee-wrapper">
-        <div className="partners-marquee-track">
-          {/* Double map for seamless continuous right-to-left loop */}
-          {[...paymentChannels, ...paymentChannels].map((partner, index) => (
-            <Link to="/?donate=1" key={index} className="partner-marquee-card">
-              <div className="partner-logo-box">
-                {renderPartnerLogo(partner)}
-              </div>
-              <div className="partner-text-info">
-                <h4>{partner.name}</h4>
-                <span>{partner.type}</span>
-              </div>
-              <div className="partner-hover-arrow">
-                <i className="fas fa-arrow-right"></i>
-              </div>
-            </Link>
+        <div className="payment-accounts">
+          {paymentAccounts.map((account) => (
+            <PaymentAccountCard key={account.id} account={account} />
           ))}
         </div>
       </div>
