@@ -150,28 +150,34 @@
   letter-spacing: 0.04em;
 }
 
-.mem-price-fee-note {
-  display: block;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--slate-600);
-  line-height: 1.45;
-}
-
-.mem-card .btn-action--secondary {
-  --btn-bg: #ffffff;
-  --btn-bg-hover: #e8f0eb;
-  --btn-text: #1f5a4f;
-  --btn-border: #1f5a4f;
-  --btn-focus: #1f5a4f;
-}
-
 .mem-contribution {
   font-size: 0.92rem;
   color: var(--slate-600);
   line-height: 1.65;
   margin-bottom: 28px;
   flex-grow: 1;
+}
+
+.mem-subheading.section-title {
+  max-width: 660px;
+  margin: 68px auto 32px;
+}
+
+.mem-subheading h3 {
+  margin-bottom: 14px;
+  color: var(--navy-900);
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-weight: 500 !important;
+}
+
+.mem-subheading p {
+  max-width: 560px;
+  font-size: 0.95rem;
+}
+
+.mem-subheading .underline {
+  width: 32px !important;
+  margin-bottom: 16px !important;
 }
 
 .mem-card .btn-primary,
@@ -251,6 +257,9 @@
   .mem-section,
   .mem-notes {
     padding: 50px 0;
+  }
+  .mem-subheading.section-title {
+    margin: 42px auto 24px;
   }
   .mem-card {
     padding: 22px 18px;
