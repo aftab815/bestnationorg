@@ -7,6 +7,16 @@ import { buildCrmJoinUrl } from '../../config/api';
 import { membershipTiers } from '../../data/siteData';
 import './Membership.css';
 
+// HIDDEN: BNWC grassroots (community) disabled for now - re-enable later
+const SHOW_WORLD_GRASSROOTS = false;
+const WORLD_GRASSROOTS = SHOW_WORLD_GRASSROOTS
+  ? {
+      title: 'World Grassroots Councils',
+      subtitle:
+        'Community leadership and participation through youth, women and men councils',
+    }
+  : { title: '', subtitle: '' };
+
 const FULL_COUNCIL_NAMES = {
   BNNC: 'Best Nation National Council',
   BNWC: 'Best Nation World Council',
@@ -23,11 +33,10 @@ const membershipSections = [
     key: 'world',
     council: 'bnwc',
     level: 'international',
-    title: 'Best Nation World Councils',
+    title: 'Best Nation International Councils',
     subtitle: 'Global leadership through world, country and city councils',
-    grassrootsTitle: 'World Grassroots Councils',
-    grassrootsSubtitle:
-      'Community leadership and participation through youth, women and men councils',
+    grassrootsTitle: WORLD_GRASSROOTS.title,
+    grassrootsSubtitle: WORLD_GRASSROOTS.subtitle,
     alt: false,
   },
   {
@@ -102,6 +111,8 @@ const Membership = () => {
           (tier) =>
             tier.level === 'grassroots' && tier.crmCouncil === section.council,
         );
+        const showGrassroots =
+          section.key !== 'world' || SHOW_WORLD_GRASSROOTS;
 
         return (
           <section
@@ -120,16 +131,20 @@ const Membership = () => {
                 ))}
               </div>
 
-              <div className="section-title mem-subheading">
-                <h3>{section.grassrootsTitle}</h3>
-                <div className="underline"></div>
-                <p>{section.grassrootsSubtitle}</p>
-              </div>
-              <div className="mem-grid mem-grid--intl">
-                {grassrootsTiers.map((tier) => (
-                  <TierCard key={tier.id} tier={tier} />
-                ))}
-              </div>
+              {showGrassroots ? (
+                <>
+                  <div className="section-title mem-subheading">
+                    <h3>{section.grassrootsTitle}</h3>
+                    <div className="underline"></div>
+                    <p>{section.grassrootsSubtitle}</p>
+                  </div>
+                  <div className="mem-grid mem-grid--intl">
+                    {grassrootsTiers.map((tier) => (
+                      <TierCard key={tier.id} tier={tier} />
+                    ))}
+                  </div>
+                </>
+              ) : null}
             </div>
           </section>
         );

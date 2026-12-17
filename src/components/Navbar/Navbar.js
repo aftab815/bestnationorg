@@ -253,7 +253,7 @@ const Navbar = () => {
                         <i className="fas fa-globe" aria-hidden="true"></i>
                       </div>
                       <span className="submenu-toggle__text">
-                        <strong>World Councils</strong>
+                        <strong>International Councils</strong>
                         <small>City, state &amp; world</small>
                       </span>
                       <i className="fas fa-chevron-right submenu-arrow" aria-hidden="true"></i>
@@ -663,7 +663,7 @@ const Navbar = () => {
                     >
                       <span className="mobile-submenu-toggle__label">
                         <img src={siteLogo} alt="" className="mobile-sub-logo-thumb" />
-                        <span>World Councils</span>
+                        <span>International Councils</span>
                       </span>
                       <i className={`fas fa-chevron-${openSubmenus.intl ? 'up' : 'down'}`} aria-hidden="true"></i>
                     </div>
