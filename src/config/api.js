@@ -6,9 +6,14 @@
  * production defaults to https://crm.bestnation.org.pk.
  */
 
+const DEFAULT_CRM_PUBLIC_URL =
+  process.env.NODE_ENV === 'production'
+    ? 'https://crm.bestnation.org.pk'
+    : 'http://localhost:5173';
+
 export const API_BASE_URL = (process.env.REACT_APP_API_BASE_URL || '').replace(/\/+$/, '');
 export const CRM_PUBLIC_URL = (
-  (process.env.REACT_APP_CRM_PUBLIC_URL || '').trim() || 'https://crm.bestnation.org.pk'
+  (process.env.REACT_APP_CRM_PUBLIC_URL || '').trim() || DEFAULT_CRM_PUBLIC_URL
 ).replace(/\/+$/, '');
 
 export const API_ENDPOINTS = {
