@@ -80,8 +80,8 @@ const HomeHero = () => {
             <img
               className="home-hero__img"
               src={heroImage}
-              width="1648"
-              height="640"
+              width="1420"
+              height="655"
               alt="Children studying and a woman helping a girl drink clean water at a village hand pump in Pakistan"
               fetchpriority="high"
               decoding="async"
