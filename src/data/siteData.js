@@ -373,8 +373,8 @@ export const membershipTiers = [
     id: 11,
     tier: "Youth Council",
     role: "Member",
-    fee: null,
-    currency: null,
+    fee: "$50",
+    currency: "USD",
     contribution:
       "Youth mobilisation & community leadership through BNWC community councils",
     level: "grassroots",
@@ -386,8 +386,8 @@ export const membershipTiers = [
     id: 12,
     tier: "Women Council",
     role: "Member",
-    fee: null,
-    currency: null,
+    fee: "$50",
+    currency: "USD",
     contribution:
       "Women's participation & community welfare outreach through BNWC community councils",
     level: "grassroots",
@@ -399,8 +399,8 @@ export const membershipTiers = [
     id: 13,
     tier: "Men's Council",
     role: "Member",
-    fee: null,
-    currency: null,
+    fee: "$50",
+    currency: "USD",
     contribution:
       "Men's community engagement & local service delivery through BNWC community councils",
     level: "grassroots",

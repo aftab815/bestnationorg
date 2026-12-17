@@ -38,19 +38,19 @@ const ActionButton = ({
     </>
   );
 
-  if (to) {
-    return (
-      <Link to={to} className={classes} onClick={onClick} {...rest}>
-        {content}
-      </Link>
-    );
-  }
-
   if (href) {
     return (
       <a href={href} className={classes} onClick={onClick} {...rest}>
         {content}
       </a>
+    );
+  }
+
+  if (to) {
+    return (
+      <Link to={to} className={classes} onClick={onClick} {...rest}>
+        {content}
+      </Link>
     );
   }
 

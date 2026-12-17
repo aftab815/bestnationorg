@@ -1,15 +1,15 @@
 /**
  * Central API configuration for the website -> CRM form submissions.
  *
- * Set REACT_APP_API_BASE_URL in .env (for example http://localhost:8000).
- * Set REACT_APP_CRM_PUBLIC_URL to the public CRM origin (for example
- * http://localhost:5173 in development) to link membership cards to CRM join pages.
+ * Set REACT_APP_API_BASE_URL in .env for form submissions.
+ * REACT_APP_CRM_PUBLIC_URL overrides the public CRM origin;
+ * production defaults to https://crm.bestnation.org.pk.
  */
 
 export const API_BASE_URL = (process.env.REACT_APP_API_BASE_URL || '').replace(/\/+$/, '');
-export const CRM_PUBLIC_URL = (process.env.REACT_APP_CRM_PUBLIC_URL || '')
-  .trim()
-  .replace(/\/+$/, '');
+export const CRM_PUBLIC_URL = (
+  (process.env.REACT_APP_CRM_PUBLIC_URL || '').trim() || 'https://crm.bestnation.org.pk'
+).replace(/\/+$/, '');
 
 export const API_ENDPOINTS = {
   volunteers: '/api/v1/public/volunteers',
@@ -23,7 +23,7 @@ export function buildApiUrl(endpoint) {
 }
 
 export function buildCrmJoinUrl({ council, level, type } = {}) {
-  if (!CRM_PUBLIC_URL || !council || !level) return null;
+  if (!council || !level) return null;
   const params = new URLSearchParams();
   params.set('level', String(level).trim());
   if (type) params.set('type', String(type).trim());
