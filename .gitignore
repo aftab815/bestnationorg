@@ -17,6 +17,7 @@ bnwo-cpanel-deploy.zip
 .env
 .env.*
 !.env.example
+!.env.production
 
 # Local data & logs
 /data/
